@@ -1,5 +1,6 @@
 package github.com.dusansisarica.videogameshop.dto;
 
+import github.com.dusansisarica.videogameshop.enums.Tier;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -11,6 +12,7 @@ public class CartDto {
     public Integer ID;
     public List<CartItemDto> cartItems;
     public float totalPrice;
+    public Tier userTier;
 
     public CartDto(Integer ID, List<CartItemDto> cartItems) {
         this.ID = ID;

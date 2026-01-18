@@ -38,4 +38,13 @@ public class PriceDto {
     public int hashCode() {
         return Objects.hash(getId(), Math.round(getPrice() * 100) / 100.0, getStartDate(), getEndDate(), getAction());
     }
+
+    public PriceDto(PriceDto other) {
+        this.id = other.id;
+        this.price = other.price;
+        this.startDate = other.startDate;
+        this.endDate = other.endDate;
+        this.action = other.action;
+    }
+
 }

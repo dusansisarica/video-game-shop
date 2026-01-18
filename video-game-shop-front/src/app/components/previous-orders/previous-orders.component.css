@@ -49,4 +49,233 @@
     justify-content: space-between;
   }
   
+  .button {
+  
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 6px 12px;
+  background-color: #001529;
+  color: white;
+  transition: background-color 0.3s;
+}
+
+.button:hover {
+  background-color: #000d1a;
+}
+
+.comment-btn {
+  background-color: #fafafa;
+}
+
+.expanded-row {
+  background: #fafafa;
+  transition: all 0.3s ease;
+}
+
+.expanded-content {
+  padding: 10px 20px;
+}
+
+.expanded-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.game-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.game-image {
+  width: 50px;
+  height: 50px;
+  border-radius: 6px;
+  object-fit: cover;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+.game-title {
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.price-info {
+  text-align: right;
+  min-width: 120px;
+}
+
+nz-divider {
+  margin: 8px 0;
+}
+
+.expanded-row {
+  background-color: #fafafa;
+  transition: all 0.3s ease-in-out;
+}
+
+.expanded-content {
+  padding: 12px 18px;
+}
+
+.expanded-content h4 {
+  font-size: 15px;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.expanded-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  transition: transform 0.3s ease;
+}
+
+.expanded-item:hover {
+  transform: scale(1.01);
+}
+
+.game-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.game-image {
+  width: 45px;
+  height: 45px;
+  border-radius: 6px;
+  object-fit: cover;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.game-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.game-title {
+  font-weight: 500;
+  margin: 0;
+  font-size: 14px;
+  color: #222;
+}
+
+.game-quantity {
+  font-size: 13px;
+  color: #888;
+  margin: 2px 0 0;
+}
+
+.price-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.game-price {
+  font-weight: 600;
+  color: #1677ff;
+  margin: 0;
+  font-size: 14px;
+}
+
+.expand-icon {
+  text-align: center;
+  width: 40px;
+}
+
+tr:hover {
+  background-color: #f5f5f5;
+}
+
+/* Animacija prilikom otvaranja */
+.animate-slide {
+  animation: slideIn 0.25s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.review-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 4px;
+}
+
+.game-label {
+  font-size: 15px;
+  color: #444;
+  margin-bottom: 4px;
+}
+
+.game-name {
+  font-weight: 600;
+  color: #1677ff;
+}
+
+.field-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #555;
+  margin-bottom: 4px;
+  display: block;
+}
+
+textarea[nz-input] {
+  resize: none;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.rate-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+::ng-deep .ant-modal-content {
+  border-radius: 12px !important;
+}
+
+::ng-deep .ant-modal-header {
+  border-radius: 12px 12px 0 0 !important;
+}
+
+::ng-deep .ant-modal-title {
+  font-weight: 600 !important;
+  font-size: 16px !important;
+}
+
+.review-modal-minimal {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.review-modal-minimal p {
+  margin-bottom: 4px;
+  text-align: center;
+  font-size: 16px;
+}
+
+textarea[nz-input] {
+  resize: none;
+}
+
   

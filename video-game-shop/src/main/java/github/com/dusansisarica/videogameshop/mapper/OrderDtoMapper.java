@@ -31,8 +31,15 @@ public class OrderDtoMapper {
 //    }
 
     public static OrderDto fromModeltoDTO(Order model) {
+        OrderDto dto = new OrderDto(model.getId(), PurchasedItemDtoMapper.fromModeltoDTOList(model.getPurchasedItems()), model.getOrderDate(), model.getOrderStatus(), UserDtoMapper.fromModeltoDTODetail(model.getUser()));
+        dto.totalPrice = model.getTotalPrice();
+        return dto;
+    }
+
+    public static OrderDto fromModeltoDTOWithLoyalty(Order model) {
         return new OrderDto(model.getId(), PurchasedItemDtoMapper.fromModeltoDTOList(model.getPurchasedItems()), model.getOrderDate(), model.getOrderStatus(), UserDtoMapper.fromModeltoDTODetail(model.getUser()));
     }
+
 
     public static List<OrderDto> fromModeltoDTOList(List<Order> modelList) {
         List<OrderDto> dto = new ArrayList<>();

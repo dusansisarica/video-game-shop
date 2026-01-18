@@ -1,3 +1,9 @@
+<!-- <select class="form-control" [(ngModel)]="filterStatus" (change)="getOrders()">
+                                <option value="pending">PENDING</option>
+                                <option value="shipped">SHIPPED</option>
+                                <option value="delivered">DELIVERED</option>
+                            </select>
+
 <div *ngIf="orders.length === 0" class="no-orders-message">
   <nz-empty [nzNotFoundImage]="'https://gw.alipayobjects.com/zos/antfincdn/ZHrcdLPrvN/empty.svg'"
     [nzNotFoundContent]="contentTemplate">
@@ -38,7 +44,6 @@
       <td>
         <button *ngIf="order.canBeShipped || order.orderStatus=='SHIPPED'" (click)="showModal(order)">Detalji
           porudžbine</button>
-        <!-- <button *ngIf="!order.canBeShipped" (click)="requestGames(order)" disabled>Request games</button> -->
       </td>
     </tr>
   </tbody>
@@ -52,4 +57,63 @@
 </nz-modal>
 
 
-<!-- <app-pagination [totalNumber]="totalNumber" (dataEvent)="getData($event)"></app-pagination> -->
+<app-pagination [totalNumber]="totalNumber" (dataEvent)="getData($event)"></app-pagination> -->
+
+<div class="orders-container">
+  <div class="filter-bar mb-3">
+    <label>Status:</label>
+    <select class="form-control" [(ngModel)]="filterStatus" (change)="getOrders()">
+      <option value="pending">PENDING</option>
+      <option value="shipped">SHIPPED</option>
+      <option value="delivered">DELIVERED</option>
+    </select>
+  </div>
+
+  <div *ngIf="orders.length === 0" class="no-orders-message">
+    <nz-empty
+      [nzNotFoundImage]="'https://gw.alipayobjects.com/zos/antfincdn/ZHrcdLPrvN/empty.svg'"
+      [nzNotFoundContent]="contentTemplate">
+      <ng-template #contentTemplate>
+        <span>Nema porudžbina</span>
+      </ng-template>
+    </nz-empty>
+  </div>
+
+  <div *ngIf="orders.length > 0" class="orders-list">
+<div *ngFor="let order of orders" class="order-row" (click)="showModal(order)">
+  <div class="order-summary">
+    <div class="order-id">
+      <strong>Porudžbina #{{order.id}}</strong>
+    </div>
+    <div class="order-item-preview">
+      <span *ngFor="let item of order.purchasedItems | slice:0:3">
+        {{ item.cartItem.game.title }} ({{ item.cartItem.quantity }} pcs)
+      </span>
+      <span *ngIf="order.purchasedItems.length > 3">
+        +{{ order.purchasedItems.length - 3 }} više
+      </span>
+    </div>
+    <div class="order-status-indicator" [ngClass]="{
+      'status-pending': order.orderStatus=='PENDING',
+      'status-shipped': order.orderStatus=='SHIPPED',
+      'status-delivered': order.orderStatus=='DELIVERED'
+    }">
+      {{ order.orderStatus }}
+    </div>
+  </div>
+</div>
+  </div>
+
+  <nz-modal [(nzVisible)]="isVisible" (nzOnCancel)="handleCancel()" [nzWidth]="800" [nzFooter]=null nzClosable="true"
+    [nzOkLoading]="isOkLoading">
+    <ng-container *nzModalContent>
+      <app-order-details-modal id="modal"
+        (loadingStart)="loadingStart()"
+        (loadingDone)="loadingDone()"
+        (dataEvent)="getItems()"
+        [order]="order"
+        class="my-custom-modal">
+      </app-order-details-modal>
+    </ng-container>
+  </nz-modal>
+</div>

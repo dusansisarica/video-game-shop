@@ -5,6 +5,7 @@
     display: flex;
     justify-content: space-between;
     margin-bottom: 3%;
+    gap: 10px;
 }
 
 input {
@@ -12,4 +13,9 @@ input {
 }
 .ant-input-affix-wrapper {
     margin-right: 8%;
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
 }

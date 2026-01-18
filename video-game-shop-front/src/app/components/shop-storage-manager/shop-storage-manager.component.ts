@@ -51,11 +51,10 @@ export class ShopStorageManagerComponent implements OnInit {
 
   fetchGames(page: any) {
     console.log(page)
-    this.shopService.getGames(this.selectedShop, page).subscribe(shop => {
+    this.shopService.getGames(this.selectedShop, page, 8).subscribe(shop => {
       this.games = shop.gameQuantities;
       this.totalNumber = shop.totalNumber;
       console.log(this.totalNumber);
-
       console.log(this.games);
     });
   }

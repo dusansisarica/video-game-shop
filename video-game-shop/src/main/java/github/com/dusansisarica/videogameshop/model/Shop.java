@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.fasterxml.jackson.annotation.ObjectIdGenerators;
 
 import javax.persistence.*;
+import javax.validation.constraints.NotNull;
 
 import lombok.Getter;
 import lombok.Setter;
@@ -22,14 +23,17 @@ public class Shop {
     private Integer id;
 
     @Column
+    @NotNull
     private String name;
 
     @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "address_id", referencedColumnName = "id")
+    @NotNull
     private Address address;
 
     @Column
-    private boolean deleted;
+    @NotNull
+    private boolean deleted = false;
 
     @OneToMany(mappedBy = "shop")
     private List<ItemsForInventory> inventoryItems;
@@ -37,8 +41,6 @@ public class Shop {
     @OneToMany(mappedBy = "shop", cascade = CascadeType.ALL)
     private List<User> workers = new ArrayList<>();
 
-//    @OneToMany(mappedBy="shop", fetch = FetchType.EAGER, cascade = CascadeType.ALL)
-//    private List<GameQuantity> items;
 
     public Shop(String name, Address address, List<GameQuantity> items) {
         this.name = name;

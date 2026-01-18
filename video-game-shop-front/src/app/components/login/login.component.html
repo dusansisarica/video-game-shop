@@ -1,10 +1,13 @@
 <div class="login-container">
   <mat-card class="login-card">
     <div class="spaced-div">
-      <!-- <mat-card-header>
-        <mat-card-title class="header">Uloguj se</mat-card-title>
-      </mat-card-header> -->
-      <h2 class="header">Uloguj se</h2>
+      <p [ngClass]="{
+       'message-success': messageType === 'success',
+       'message-error': messageType === 'error'
+     }" class="message">{{this.message}}</p>
+      <h2 *ngIf="!forgotPasswordMode" class="header">Uloguj se</h2>
+      <h2 *ngIf="forgotPasswordMode" class="header">Unesite vas email</h2>
+
     </div>
     <mat-card-content class="spaced-div">
       <form [formGroup]="loginForm" (ngSubmit)="onLoginSubmit()">
@@ -14,14 +17,20 @@
             <input class="form-field" matInput formControlName="email">
           </div>
         </div>
-        <div class="password">
+        <div *ngIf="!forgotPasswordMode" class="password">
           <mat-label>Lozinka</mat-label>
           <div>
             <input class="form-field" matInput type="password" formControlName="password">
           </div>
         </div>
-        <button mat-raised-button color="primary" class="login-button">Uloguj se</button>
+        <button *ngIf="!forgotPasswordMode" mat-raised-button color="primary" class="login-button">Uloguj se</button>
+        <button *ngIf="forgotPasswordMode" mat-raised-button color="primary" class="login-button">Pošalji link</button>
+
       </form>
+        <p class="forgot-password">
+          <a (click)="toggleForgotPassword()">Zaboravili ste lozinku?</a>
+        </p>
+
     </mat-card-content>
   </mat-card>
 </div>

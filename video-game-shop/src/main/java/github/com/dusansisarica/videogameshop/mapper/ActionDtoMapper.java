@@ -24,7 +24,7 @@ public class ActionDtoMapper {
         return new ActionDto(model.getId(), model.getName(), model.getActionType(), model.getDiscountValue(), model.getStartDate(), model.getEndDate());
     }
     public static DiscountDto fromModeltoDtoDiscount(Discount model) {
-        return new DiscountDto(model.getId(), model.getName(), model.getActionType(), model.getDiscountValue(), model.getStartDate(), model.getEndDate());
+        return new DiscountDto(model.getId(), model.getName(), model.getActionType(), model.getDiscountValue(), model.getStartDate(), model.getEndDate(), model.getImageUrl());
     }
 
 

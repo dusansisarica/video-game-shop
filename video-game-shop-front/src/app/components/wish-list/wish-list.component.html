@@ -1,7 +1,8 @@
 <div class="container mt-5">
-  <h2 class="mb-4 text-center">Moja lista želja</h2>
 
   <div *ngIf="products && products.length > 0; else noGames">
+      <h2 class="mb-4 text-center">Moja lista želja</h2>
+
     <div class="table-responsive">
       <table class="table table-hover">
         <thead class="table-light">
@@ -41,14 +42,9 @@
 
   <ng-template #noGames>
     <div class="row justify-content-center">
-      <div class="col-md-6 text-center">
-        <nz-empty [nzNotFoundImage]="'https://gw.alipayobjects.com/zos/antfincdn/ZHrcdLPrvN/empty.svg'"
-          [nzNotFoundContent]="contentTemplate">
-          <ng-template #contentTemplate>
-            <span>Vaša lista želja je prazna.</span>
-          </ng-template>
-        </nz-empty>
-        <a routerLink="/shop" class="btn btn-primary mt-3">Pregledajte igre</a>
+      <div class="col-md-6 text-center empty">
+            <p class="no-orders-text">Vaša lista želja je prazna.</p>
+        <a routerLink="/shop" class="button">Pregledajte igre</a>
       </div>
     </div>
   </ng-template>

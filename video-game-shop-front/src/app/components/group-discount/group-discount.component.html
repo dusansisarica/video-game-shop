@@ -1,0 +1,94 @@
+<div>
+    <div class="action-modal">
+        <h2>Kreiraj grupni popust</h2>
+        <form [formGroup]="validateForm" (ngSubmit)="submitForm()">
+            <div class="form-group">
+                <label class="label" for="discountName">Naziv akcije</label>
+                <input class="input" id="discountName" type="text" formControlName="discountName" required />
+            </div>
+            <!-- <div class="form-group">
+                <label class="label" for="discountType">Tip popusta</label>
+                <select class="input" id="discountType" [(ngModel)]="discountType" name="discountType" required>
+                    <option value="percentage">Procenat</option>
+                    <option value="fixed">Fiksni iznos</option>
+                </select>
+            </div> -->
+            <div class="form-group">
+                <label class="label" for="discountType">Vrsta popusta</label>
+                <div class="input">
+                    <select formControlName="discountType" id="discountType">
+                        <option value="PERCENTAGE_DISCOUNT">Procentualni popust</option>
+                        <option value="BUY_ONE_GET_ONE_FREE">Kupi dva, dobij jedan besplatno</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group" *ngIf="validateForm.get('discountType')?.value === 'PERCENTAGE_DISCOUNT'">
+                <label class="label" for="discountValue">Vrednost popusta (%)</label>
+                <div class="input">
+                    <nz-input-group nzSuffixIcon="percentage">
+                        <input nz-input type="number" formControlName="discountValue" id="discountValue"
+                            placeholder="Unesite vrednost popusta" />
+                    </nz-input-group>
+                </div>
+            </div>
+
+            
+            <div class="form-group">
+                <label class="label">Dodaj popust na:</label>
+                <mat-radio-group formControlName="discountTarget" aria-label="Select an option" class="input">
+                    <mat-radio-button  value="games"> Igre</mat-radio-button>
+                    <mat-radio-button  value="genres"> Žanrove</mat-radio-button>
+                    <mat-radio-button  value="platforms"> Platforme</mat-radio-button>
+                </mat-radio-group>
+            </div>
+
+            <div class="form-group" *ngIf="validateForm.get('discountTarget')?.value === 'games'">
+                <label class="label" for="games">Izaberi Igre</label>
+                <div class="input">
+                    <select id="games" formControlName="selectedGames" multiple>
+                        <option *ngFor="let game of games" [value]="game.id">
+                            {{ game.title }}
+                        </option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group" *ngIf="validateForm.get('discountTarget')?.value === 'genres'">
+                <label class="label" for="genres">Izaberi Zanrove</label>
+                <div class="input">
+                    <select id="genres" formControlName="selectedGenres" multiple>
+                        <option *ngFor="let genre of genreOptions" [value]="genre">
+                            {{ genre }}
+                        </option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group" *ngIf="validateForm.get('discountTarget')?.value === 'platforms'">
+                <label class="label" for="platforms">Izaberi Platforme</label>
+                <div class="input">
+                    <select id="platforms" formControlName="selectedPlatforms" multiple>
+                        <option *ngFor="let platform of platformOptions" [value]="platform">
+                            {{ platform }}
+                        </option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <!-- <nz-form-item> -->
+                    <label class="label" nzFor="priceRange">Period važenja:</label>
+                    <span></span>
+                    <nz-form-control class="input">
+                        <nz-range-picker formControlName="priceRange" id="priceRange"
+                            nzStyle="width: 100%"></nz-range-picker>
+                    </nz-form-control>
+                <!-- </nz-form-item> -->
+            </div>
+            <div class="modal-actions">
+                <button type="button" (click)="submitForm()">Sačuvaj</button>
+                <button type="button" (click)="closeModal()">Otkaži</button>
+            </div>
+        </form>
+    </div>
+</div>

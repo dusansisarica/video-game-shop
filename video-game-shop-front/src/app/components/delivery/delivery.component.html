@@ -1,0 +1,72 @@
+
+<div class="row">
+    <div class="col-md-6 pb-4">
+        <div class="d-flex">
+            <input type="text" [(ngModel)]="inputValue" (input)="getShippedOrders()" class="form-control">
+        </div>
+    </div>
+</div>
+<div *ngIf="items.length === 0" class="no-orders-message">
+  <nz-empty [nzNotFoundImage]="'https://gw.alipayobjects.com/zos/antfincdn/ZHrcdLPrvN/empty.svg'"
+    [nzNotFoundContent]="contentTemplate">
+    <ng-template #contentTemplate>
+      <span>Nema porudžbina</span>
+    </ng-template>
+  </nz-empty>
+</div>
+<nz-table *ngIf="items.length > 0" #basicTable [nzData]="items" [nzFrontPagination]="false">
+  <thead>
+    <tr>
+      <th>Ime</th>
+      <th>Adresa</th>
+      <th>Cena</th>
+      <th>Status</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let order of items">
+      <td>{{order.user.name}} {{order.user.surname}}</td>
+      <td>{{order.user.address.address}}, {{order.user.address.city.name}}, {{order.user.address.city.countryDto.name}}</td>
+      <td>{{order.totalPrice | number:'1.2-2'}} rsd</td>
+      <td>{{order.orderStatus}}</td>
+    <td>
+      <div class="action-buttons">
+        <button
+          nz-button
+          class="delivered-btn"
+          nzShape="round"
+          nzSize="small"
+          (click)="setDelivered(order.id)"
+        >
+          <i nz-icon nzType="check-circle"></i>
+          Isporučeno
+        </button>
+
+        <button
+          nz-button
+          class="failed-btn"
+          nzShape="round"
+          nzSize="small"
+          (click)="openFailedModal(order.id)"
+        >
+          <i nz-icon nzType="close-circle"></i>
+          Nije dostavljeno
+        </button>
+      </div>
+    </td>
+    </tr>
+  </tbody>
+</nz-table>
+
+
+<nz-modal [(nzVisible)]="isModalVisible"
+          nzTitle="Razlog neuspešne dostave"
+          (nzOnCancel)="handleCancel()"
+          (nzOnOk)="submitFailureReason()">
+  <ng-container *nzModalContent>
+    <textarea nz-input rows="3"
+              placeholder="Unesite razlog neuspeha (npr. kupac nije bio kod kuće)"
+              [(ngModel)]="failureReason"></textarea>
+  </ng-container>
+</nz-modal>

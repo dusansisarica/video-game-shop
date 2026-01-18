@@ -1,16 +1,21 @@
 <form nz-form [formGroup]="validateForm" (ngSubmit)="submitForm()">
     <div class="form-container">
         <nz-form-item>
-            <nz-form-label nzFor="updateType">Tip ažuriranja</nz-form-label>
-            <nz-form-control>
-                <nz-radio-group formControlName="updateType" id="updateType">
-                    <label nz-radio-button nzValue="discountOnly">Samo popust</label>
-                    <label nz-radio-button nzValue="priceAndDiscount">Cena i popust</label>
-                </nz-radio-group>
-            </nz-form-control>
+        <nz-form-label nzFor="updateType">Tip ažuriranja</nz-form-label>
+        <nz-form-control>
+            <nz-radio-group
+            formControlName="updateType"
+            id="updateType"
+            nzButtonStyle="solid"
+            class="radio-buttons-group">
+            <label nz-radio-button nzValue="priceOnly">Cena</label>
+            <label nz-radio-button nzValue="discountOnly">Popust</label>
+            <label nz-radio-button nzValue="activeDiscounts">Aktivni popusti</label>
+            </nz-radio-group>
+        </nz-form-control>
         </nz-form-item>
 
-        <ng-container *ngIf="validateForm.get('updateType')?.value === 'priceAndDiscount'">
+        <ng-container *ngIf="validateForm.get('updateType')?.value == 'priceOnly' ">
             <nz-form-item>
                 <nz-form-label nzFor="price">Cena</nz-form-label>
                 <nz-form-control nzErrorTip="Unesite cenu igre!">
@@ -21,21 +26,23 @@
             </nz-form-item>
 
             <nz-form-item>
-                <nz-form-label nzFor="priceValidityRange">Period važenja cene</nz-form-label>
+                <nz-form-label nzFor="priceRange">Početak važenja cene</nz-form-label>
                 <nz-form-control>
-                    <nz-range-picker formControlName="priceValidityRange" id="priceValidityRange"
-                        nzStyle="width: 100%"></nz-range-picker>
+        <nz-date-picker formControlName="priceRange" id="priceRange" nzStyle="width: 100%"   [nzDisabledDate]="disabledDate2">
+></nz-date-picker>
                 </nz-form-control>
             </nz-form-item>
         </ng-container>
 
-        <nz-form-item>
+
+        <nz-form-item *ngIf="validateForm.get('updateType')?.value == 'discountOnly'">
             <nz-form-label nzFor="discountType">Vrsta popusta</nz-form-label>
             <nz-form-control>
                 <nz-select formControlName="discountType" id="discountType">
-                    <nz-option nzValue="NO_DISCOUNT" nzLabel="Bez popusta"></nz-option>
+                    <nz-option *ngFor="let discount of activeDiscounts" [nzValue]="discount.id" [nzLabel]="discount.name"></nz-option>
+                    <!-- <nz-option nzValue="NO_DISCOUNT" nzLabel="Bez popusta"></nz-option>
                     <nz-option nzValue="PERCENTAGE_DISCOUNT" nzLabel="Procentualni popust"></nz-option>
-                    <nz-option nzValue="BUY_TWO_GET_ONE_FREE" nzLabel="Kupi dva, dobij jedan besplatno"></nz-option>
+                    <nz-option nzValue="BUY_TWO_GET_ONE_FREE" nzLabel="Kupi dva, dobij jedan besplatno"></nz-option> -->
                 </nz-select>
             </nz-form-control>
         </nz-form-item>
@@ -50,20 +57,69 @@
             </nz-form-control>
         </nz-form-item>
 
-        <!-- <nz-form-item *ngIf="validateForm.get('discountType')?.value !== 'NO_DISCOUNT'">
+        <nz-form-item *ngIf="validateForm.get('discountType')?.value !== 'NO_DISCOUNT' && validateForm.get('updateType')?.value == 'discountOnly'">
             <nz-form-label nzFor="discountValidityRange">Period važenja popusta</nz-form-label>
             <nz-form-control>
                 <nz-range-picker formControlName="discountValidityRange" id="discountValidityRange"
-                    nzStyle="width: 100%"></nz-range-picker>
-            </nz-form-control>
-        </nz-form-item> -->
-        <nz-form-item *ngIf="validateForm.get('discountType')?.value !== 'NO_DISCOUNT'">
-            <nz-form-label nzFor="discountValidityRange">Period važenja popusta</nz-form-label>
-            <nz-form-control>
-                <nz-range-picker formControlName="discountValidityRange" id="discountValidityRange"
-                    nzStyle="width: 100%" [nzDisabledDate]="disabledDate"></nz-range-picker>
+                    nzStyle="width: 100%" [nzDisabledDate]="disabledDate2"></nz-range-picker>
             </nz-form-control>
         </nz-form-item>
+
+<div *ngIf="validateForm.get('updateType')?.value === 'activeDiscounts'" class="active-discounts-container">
+  <h3 class="section-title">Aktivni popusti</h3>
+
+  <div class="discount-table-wrapper" *ngIf="activeDiscountsGame?.length > 0; else noDiscounts">
+    <nz-table
+      #discountTable
+      [nzData]="activeDiscountsGame"
+      nzBordered
+      nzSize="middle"
+      [nzShowPagination]="false"
+      [nzScroll]="{ y: '250px' }"
+    >
+      <thead>
+        <tr>
+          <th>Naziv</th>
+          <th>Tip</th>
+          <th>Vrednost</th>
+          <th>Važi od</th>
+          <th>Važi do</th>
+          <th>Akcija</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let discount of activeDiscountsGame">
+          <td>{{ discount.name }}</td>
+          <td>
+            <nz-tag [nzColor]="getTagColor(discount.actionType)">
+              {{ discount.actionType }}
+            </nz-tag>
+          </td>
+          <td>{{ discount.discountValue }}%</td>
+          <td>{{ discount.startDate | date: 'dd.MM.yyyy' }}</td>
+          <td>
+            {{ discount.endDate ? (discount.endDate | date: 'dd.MM.yyyy') : '—' }}
+          </td>
+          <td>
+            <button
+              nz-button
+              nzDanger
+              nzSize="small"
+              (click)="deleteDiscount(discount.id)"
+            >
+              <i nz-icon nzType="delete"></i> Obriši
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </div>
+
+  <ng-template #noDiscounts>
+    <p class="no-discounts-text">Nema aktivnih popusta trenutno.</p>
+  </ng-template>
+</div>
+
 
         <nz-form-item>
             <nz-form-control>

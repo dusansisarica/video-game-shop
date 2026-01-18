@@ -1,19 +1,205 @@
-.cart {
-    border: 1px solid #ddd;
-}
-.cart-container {
-    border: 1px solid #ddd;
-    padding: 20px;
-    max-width: 600px;
-    margin: 0 auto;
-  }
-  
-  .cart-total {
-    text-align: right;
-    margin-top: 20px;
-  }
-
-.gameQuantity {
+.checkout-container {
   display: flex;
+  justify-content: space-between;
+  align-items: stretch; /* iste visine */
+  gap: 40px; /* razmak između korpe i forme */
+  margin: 50px auto;
+  max-width: 1200px; /* centrirano i sa marginama */
+  padding: 0 20px; /* margine levo i desno */
 }
-  
+
+.korpa-kontejner,
+.forma-korisnik {
+  flex: 1; /* dele prostor 50/50 */
+  background: #f8f9fa;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.forma-korisnik {
+  max-width: 500px; /* neće biti preširoka */
+}
+
+.forma-korisnik h2 {
+  margin-bottom: 15px;
+  font-size: 1.2em;
+  font-weight: 600;
+  text-align: center;
+  color: #2c3e50;
+}
+
+.forma-korisnik input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.dugme-sacuvaj {
+      background-color: #27ae60;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    font-size: 1em;
+    cursor: pointer;
+    border-radius: 4px;
+
+}
+
+.btn-sacuvaj {
+  display: flex;
+  justify-content: center;
+}
+
+.success-message {
+  margin: 20px auto;
+  padding: 15px 25px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #4caf50, #45a049);
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+  width: fit-content;
+  min-width: 250px;
+  max-width: 90%;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  animation: slideDownFade 0.5s ease-out forwards;
+}
+
+/* Ikonica */
+.success-message::before {
+  content: "✔";
+  font-size: 22px;
+  font-weight: bold;
+  color: #fff;
+}
+
+/* Animacija pojavljivanja */
+@keyframes slideDownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* .success-message {
+  margin-top: 20px;
+  padding: 15px 20px;
+  border-radius: 10px;
+  background: #4caf50;
+  color: white;
+  font-size: 18px;
+  font-weight: 500;
+  text-align: center;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+} */
+
+
+/* .modal-backdrop {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal {
+  position: fixed;
+  top: 0; 
+  left: 0; 
+  right: 0; 
+  bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+} */
+
+.custom-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.5);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 999;
+}
+
+.custom-modal {
+  background: white;
+  padding: 20px 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+  z-index: 1000;
+}
+
+.btn-cancel {
+  background: #e74c3c;
+  color: white;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.25s;
+}
+.btn-cancel:hover {
+  background: #c0392b;
+}
+
+.btn-confirm {
+  background: #27ae60;
+  color: white;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.25s;
+}
+.btn-confirm:hover {
+  background: #219150;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: space-around;
+  gap: 15px;
+}
+
+.custom-modal h2 {
+  margin-bottom: 30px;
+  color: #2c3e50;
+}
+.custom-modal p {
+  margin-bottom: 20px;
+  color: #555;
+}

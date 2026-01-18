@@ -68,6 +68,10 @@ export class UserService {
     return this.http.post(this.baseUrl + 'api/user', body);
   }
 
+  public registerCourier(body: any): Observable<any> {
+    return this.http.post(this.baseUrl + 'api/user/courier', body)
+  }
+ 
   public deleteUser(id: any): Observable<any> {
     return this.http.put(this.baseUrl + `api/user/delete/${id}`, {})
   }

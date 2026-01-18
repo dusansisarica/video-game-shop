@@ -18,6 +18,8 @@ export class PreviousOrdersComponent implements OnInit {
   rate?: any;
   gameId : any;
   gameName : any;
+  expandedOrderId: number | null = null;
+
 
   showModal(id : any): void {
     this.isVisible = true;
@@ -92,5 +94,10 @@ export class PreviousOrdersComponent implements OnInit {
   getOrderPrice(item: any): number {
     return item.cartItem.quantity * item.cartItem.game.price.price;
   }
+
+  toggleOrderDetails(orderId: number): void {
+  this.expandedOrderId = this.expandedOrderId === orderId ? null : orderId;
+}
+
 
 }

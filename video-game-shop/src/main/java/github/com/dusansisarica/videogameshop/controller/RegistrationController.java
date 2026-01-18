@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.mail.MessagingException;
 import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import java.io.IOException;
 import java.io.UnsupportedEncodingException;
 import java.time.Clock;
 
@@ -37,11 +39,13 @@ public class RegistrationController {
     }
 
     @GetMapping("/verify")
-    public String verifyUser(@Param("code") String code) {
+    public void verifyUser(@Param("code") String code, HttpServletResponse response) throws IOException {
         if (userService.verify(code)) {
-            return "verify_success";
-        } else {
-            return "verify_fail";
+//            return "verify_success";
+            response.sendRedirect("http://localhost:4050/login?verified=true");
+        }
+        else {
+            response.sendRedirect("http://localhost:4050/login?verified=false");
         }
     }
 

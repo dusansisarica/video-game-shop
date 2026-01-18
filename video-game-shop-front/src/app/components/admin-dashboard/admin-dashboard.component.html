@@ -1,0 +1,57 @@
+<div class="buttons">
+  <p>Prikaži: </p>
+  <button (click)="set('games')">Najprodavanije igrice</button>
+  <button (click)="set('genres')">Najprodavanije žanrove</button>
+  <button (click)="set('platforms')">Najprodavanije platforme</button>
+  <button (click)="showReportModal()">Preuzmi izvestaj</button>
+
+</div>
+<div *ngIf="selected=='games'" class="chart-container">
+  <h2 class="text-lg font-bold mb-4">Najprodavanije igrice</h2>
+  <canvas baseChart
+          [data]="topGamesData"
+          [options]="options"
+          chartType="bar">
+  </canvas>
+</div>
+<app-admin-genres-chart *ngIf="selected=='genres'"></app-admin-genres-chart>
+<app-admin-platforms-chart *ngIf="selected=='platforms'"></app-admin-platforms-chart>
+
+
+<nz-modal
+  [(nzVisible)]="isVisible"
+  nzTitle="Generisanje izveštaja"
+  (nzOnCancel)="handleCancel()"
+  (nzOnOk)="downloadReport()"
+  [nzOkLoading]="loading"
+  nzOkText="Generiši"
+  nzCancelText="Otkaži"
+>
+  <ng-container *nzModalContent>
+    <div class="date-range-form">
+      <div class="form-row">
+        <label class="form-label">Od datuma:</label>
+        <nz-date-picker
+          [(ngModel)]="fromDate"
+          nzPlaceHolder="Odaberite početni datum"
+            [nzFormat]="'yyyy-MM-dd'">
+
+        ></nz-date-picker>
+      </div>
+
+      <div class="form-row">
+        <label class="form-label">Do datuma:</label>
+        <nz-date-picker
+          [(ngModel)]="toDate"
+          nzPlaceHolder="Odaberite krajnji datum"
+          [nzFormat]="'yyyy-MM-dd'">
+        ></nz-date-picker>
+      </div>
+
+      <div class="note">
+        <i nz-icon nzType="info-circle" nzTheme="outline"></i>
+        Izaberite vremenski period za koji želite da generišete izveštaj.
+      </div>
+    </div>
+  </ng-container>
+</nz-modal>

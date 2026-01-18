@@ -1,6 +1,7 @@
 package github.com.dusansisarica.videogameshop.model;
 
 import javax.persistence.*;
+import javax.validation.constraints.NotNull;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -19,23 +20,29 @@ public class Review {
 
     @ManyToOne
     @JoinColumn(name = "user_id")
-    private User user; // User who wrote the review
+    @NotNull
+    private User user;
 
     @ManyToOne
     @JoinColumn(name = "game_id")
-    private VideoGame game; // Game being reviewed
+    @NotNull
+    private VideoGame game;
 
     @Column(nullable = false)
-    private int rating; // Rating given by the user (e.g., 1 to 5)
+    private int rating;
 
     @Column(columnDefinition = "TEXT")
+    @NotNull
     private String comment;
 
     @Column
+    @NotNull
     private boolean approved;
 
     @Column
+    @NotNull
     private boolean deleted;
     @Column
+    @NotNull
     private boolean denied;
 }

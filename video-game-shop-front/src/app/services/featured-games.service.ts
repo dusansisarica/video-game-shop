@@ -20,10 +20,15 @@ export class FeaturedGamesService {
     return this.http.get(this.baseUrl + 'api/games', { params: queryParams });
   }
 
-  public getAllGamesGenres(page: any, genres: String[], platforms: String[]): Observable<any> {
+  public getAllGamesGenres(page: any, genres: String[], platforms: String[], size?: any): Observable<any> {
     let queryParams = new HttpParams();
     queryParams = queryParams.append("page", page);
-    queryParams = queryParams.append("size", 12);
+    if (size != null) {
+        queryParams = queryParams.append("size", size);
+    }
+    else{
+      queryParams = queryParams.append("size", 12);
+    }
     queryParams = queryParams.append('genres', genres.join(','));
     queryParams = queryParams.append('platforms', platforms.join(','));
 
@@ -48,7 +53,7 @@ export class FeaturedGamesService {
   public searchGames(page: any, searchQuery: string): Observable<any> {
     let queryParams = new HttpParams();
     queryParams = queryParams.append("page", page);
-    queryParams = queryParams.append("size", 12);
+    queryParams = queryParams.append("size", 8);
     queryParams = queryParams.append('searchQuery', searchQuery);
 
     return this.http.get(this.baseUrl + 'api/games', { params: queryParams });

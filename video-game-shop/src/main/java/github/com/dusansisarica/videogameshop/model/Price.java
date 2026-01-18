@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import javax.persistence.*;
+import javax.validation.constraints.NotNull;
 import java.time.LocalDate;
 
 @Entity
@@ -17,13 +18,16 @@ public class Price {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
+    @NotNull
     private double price;
+    @NotNull
     private LocalDate startDate;
     private LocalDate endDate;
 //    private boolean discountedPrice = false;
 
     @ManyToOne
     @JoinColumn(name = "game_id")
+    @NotNull
     private VideoGame game;
 
     @ManyToOne

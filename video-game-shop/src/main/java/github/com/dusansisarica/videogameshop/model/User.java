@@ -1,7 +1,9 @@
 package github.com.dusansisarica.videogameshop.model;
 
 import javax.persistence.*;
+import javax.validation.constraints.NotNull;
 
+import github.com.dusansisarica.videogameshop.VideoGameShopApplication;
 import lombok.Getter;
 import lombok.Setter;
 import org.springframework.security.core.GrantedAuthority;
@@ -18,13 +20,17 @@ public class User implements UserDetails {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer ID;
     @Column(name = "verification_code", length = 64)
-    private String verificationCode;
+    @NotNull
+    private String verificationCode = "";
     @Column
+    @NotNull
     private String password;
-    @Column
+    @Column(unique = true)
+    @NotNull
     private String email;
     @Column
-    private boolean verified;
+    @NotNull
+    private boolean verified = false;
     @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(name = "user_role",
             joinColumns = @JoinColumn(name = "user_id", referencedColumnName = "id"),
@@ -46,6 +52,9 @@ public class User implements UserDetails {
     @OneToMany(mappedBy = "user")
     private List<Order> orders;
 
+    @OneToMany()
+    private List<VideoGame> wishList;
+
     @OneToMany(mappedBy = "user")
     private List<Review> reviews;
 
@@ -54,6 +63,7 @@ public class User implements UserDetails {
     private Shop shop;
 
     @Column
+    @NotNull
     private boolean deleted = false;
 
     public User() {

@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 @Service
 public class WishListService {
@@ -31,30 +32,36 @@ public class WishListService {
 
     public WishListDto save(WishListDto dto, String email) {
         dto.userId = getUserId(email);
-        wishListRepository.save(WishListDtoMapper.fromDTOtoModel(dto));
+        User user = userService.findByEmail(email);
+        if (user.getWishList() == null) {
+            user.setWishList(new ArrayList<>());
+        }
+        List<VideoGame> wishList = user.getWishList();
+        wishList.add(videoGameService.findByIdModel(dto.getProductId()));
+        user.setWishList(wishList);
+        userService.saveUser(user);
         return dto;
     }
 
     public List<WishListProductsDto> getAllForUser(String email) {
-        List<WishList> ids = wishListRepository.findAllByUserIdAndDeletedFalse(getUserId(email));
+        List<VideoGame> wishListProducts = userService.findByEmail(email).getWishList();
         List<WishListProductsDto> products = new ArrayList<>();
-        for (WishList id : ids) {
+        for (VideoGame vg : wishListProducts) {
             WishListProductsDto wishListProduct = new WishListProductsDto();
-            wishListProduct.setId(id.getID());
-            wishListProduct.setProduct(videoGameService.findById(id.getProductId()));
+            wishListProduct.setId(vg.getID());
+            wishListProduct.setProduct(videoGameService.findById(vg.getID()));
             products.add(wishListProduct);
         }
         return products;
     }
 
-    public List<WishListDto> deleteById(Integer id) {
-        WishList wishList = wishListRepository.findById(id).orElse(null);
-        if (wishList == null) {
-            return WishListDtoMapper.fromModeltoDTOList(wishListRepository.findAll());
-        }
-        wishList.setDeleted(true);
-        wishListRepository.save(wishList);
-        return WishListDtoMapper.fromModeltoDTOList(wishListRepository.findAllByUserIdAndDeletedFalse(wishList.getUserId()));
+    public List<WishListDto> deleteById(Integer id, String email) {
+        User user = userService.findByEmail(email);
+        List<VideoGame> wishList = user.getWishList();
+        wishList.removeIf(vg -> Objects.equals(vg.getID(), id));
+        user.setWishList(wishList);
+        userService.saveUser(user);
+        return WishListDtoMapper.fromModeltoDTOList(wishList, user.getID());
 
     }
 

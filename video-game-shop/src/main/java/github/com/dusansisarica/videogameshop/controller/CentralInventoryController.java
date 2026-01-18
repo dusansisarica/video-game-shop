@@ -29,4 +29,11 @@ public class CentralInventoryController {
         return new ResponseEntity<>(centralInventoryService.getAll(paginationDto), HttpStatus.OK);
     }
 
+    @PreAuthorize("hasRole('MANAGER')")
+    @GetMapping("/all")
+    public ResponseEntity<List<CentralInventoryDto>> getAllQunatity() {
+        return new ResponseEntity<>(centralInventoryService.findAllQuantity(), HttpStatus.OK);
+    }
+
+
 }

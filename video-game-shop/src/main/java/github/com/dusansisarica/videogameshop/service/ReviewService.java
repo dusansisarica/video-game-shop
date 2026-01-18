@@ -24,6 +24,10 @@ public class ReviewService {
     private UserRepository userRepository;
 
     public ReviewDto add(String email, ReviewDto dto) {
+        if (dto.rating < 0 || dto.rating > 5) {
+            throw new IllegalArgumentException("Ocena mora biti izmedju 1 i 5");
+
+        }
         if (checkIfUserBoughtTheGame(email, dto)) {
             Review review = ReviewDtoMapper.fromDTOtoModel(dto);
             review.setUser(userRepository.findByEmail(email));

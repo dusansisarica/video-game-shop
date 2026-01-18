@@ -25,6 +25,9 @@
       <li nz-menu-item nzTitle="User Settings">
         <a routerLink="user-settings">Upravljanje korisnicima</a>
       </li>
+      <li nz-menu-item nzTitle="Admin Dashboard">
+        <a routerLink="admin-dashboard">Dashboard</a>
+      </li>
 
     </ul>
     <ul *ngIf="isStaff()" nz-menu nzMode="inline">
@@ -34,14 +37,28 @@
         <a routerLink="order-settings">Porudžbine</a>
       </li>
     </ul>
+    <ul *ngIf="isKurir()" nz-menu nzMode="inline">
+      <li nz-menu-item nzTitle="Order Settings">
+        <a routerLink="kurir">Porudžbine</a>
+      </li>
+    </ul>
+
     <ul *ngIf="isManager()" nz-menu nzMode="inline">
       <li nz-menu-item nzTitle="Central Inventory"><a routerLink="central-inventory">Glavno skladište</a>
       </li>
-      <li nz-menu-item nzTitle="Order Settings">
+      <li class="notification-container" nz-menu-item nzTitle="Order Settings">
         <a routerLink="central-user-orders">Porudžbine</a>
+        <div class="notification-badge" *ngIf="newOrdersCount > 0">
+          {{ newOrdersCount }}
+        </div>
+
       </li>
-      <li nz-menu-item nzTitle="Review Settings">
+      <li class="notification-container" nz-menu-item nzTitle="Comments Settings">
         <a routerLink="review-settings">Upravljanje komentarima</a>
+        <div class="notification-badge" *ngIf="newCommentsCount > 0">
+          {{ newCommentsCount }}
+        </div>
+
       </li>
       <li nz-menu-item nzTitle="Review Settings">
         <a routerLink="shop-inventory">Skladište prodavnica</a>

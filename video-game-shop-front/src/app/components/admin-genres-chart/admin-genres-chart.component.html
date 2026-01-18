@@ -1,0 +1,22 @@
+<!-- <div class="chart-container">
+  <h2 class="text-lg font-bold mb-4">Top Genres</h2>
+  <canvas *ngIf="genresData" 
+            baseChart
+          [data]="genresData"
+          [options]="options"
+          [type]="chartType"
+           style="width: 100%; height: 100%;"
+          
+          >
+  </canvas>
+</div> -->
+<div class="chart-container">
+    <h2 class="chart-title">Najprodavaniji žanrovi</h2>
+    <canvas *ngIf="genresData"
+            baseChart
+            [data]="genresData"
+            [options]="options"
+            [type]="chartType"
+            aria-label="Grafikon najprodavanijih žanrova">
+    </canvas>
+</div>

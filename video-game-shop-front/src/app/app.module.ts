@@ -29,6 +29,8 @@ import { ShopComponent } from './components/shop/shop.component';
 import { GameCardsComponent } from './components/game-cards/game-cards.component';
 import { CartComponent } from './components/cart/cart.component';
 import { MatSidenavModule } from '@angular/material/sidenav';
+import {MatRadioModule} from '@angular/material/radio';
+
 import { MatListModule } from '@angular/material/list';
 import { MatTableModule } from '@angular/material/table'
 import { MatSortModule } from '@angular/material/sort';
@@ -68,7 +70,16 @@ import { GamePriceUpdateComponent } from './components/game-price-update/game-pr
 import { MapboxService } from './services/mapbox.service';
 import { RecentGamesComponent } from './components/recent-games/recent-games.component';
 import { RecommendedGamesComponent } from './components/recommended-games/recommended-games.component';
-
+import { UserCardComponent } from './components/user-card/user-card.component';
+import { QRCodeComponent, QRCodeModule } from 'angularx-qrcode';
+import { GroupDiscountComponent } from './components/group-discount/group-discount.component';
+import { NgChartsModule } from 'ng2-charts';
+import { AdminDashboardComponent } from './components/admin-dashboard/admin-dashboard.component';
+import { AdminGenresChartComponent } from './components/admin-genres-chart/admin-genres-chart.component';
+import { AdminPlatformsChartComponent } from './components/admin-platforms-chart/admin-platforms-chart.component';
+import { NzDatePickerModule } from 'ng-zorro-antd/date-picker';
+import { PasswordResetComponent } from './components/password-reset/password-reset.component';
+import { DeliveryComponent } from './components/delivery/delivery.component';
 registerLocaleData(en);
 
 
@@ -124,6 +135,13 @@ registerLocaleData(en);
     GamePriceUpdateComponent,
     RecentGamesComponent,
     RecommendedGamesComponent,
+    UserCardComponent,
+    GroupDiscountComponent,
+    AdminDashboardComponent,
+    AdminGenresChartComponent,
+    AdminPlatformsChartComponent,
+    PasswordResetComponent,
+    DeliveryComponent,
   ],
   imports: [
     BrowserModule,
@@ -139,9 +157,13 @@ registerLocaleData(en);
     MatListModule,
     MatTableModule,
     MatSortModule,
+    MatRadioModule,
     BrowserAnimationsModule,
     DemoNgZorroAntdModule,
     CommonModule,
+    QRCodeModule,
+    NgChartsModule,
+    NzDatePickerModule,
   ],
   providers: [
     DatePipe,

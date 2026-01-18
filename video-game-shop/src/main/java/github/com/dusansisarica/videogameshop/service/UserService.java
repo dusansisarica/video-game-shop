@@ -18,10 +18,12 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import javax.mail.MessagingException;
+import javax.validation.constraints.NotNull;
 import java.io.UnsupportedEncodingException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Service
@@ -44,6 +46,8 @@ public class UserService implements UserDetailsService {
     private CountryRepositroy countryRepositroy;
     @Autowired
     private CityRepository cityRepository;
+    @Autowired
+    private LoyaltyPointsService loyaltyPointsService;
 
     public UserDto save(RegistrationDto registrationDto, String siteUrl) throws UnsupportedEncodingException, MessagingException {
         User newUser = new User(passwordEncoder.encode(registrationDto.passwordFirst), registrationDto.email, false);
@@ -52,8 +56,11 @@ public class UserService implements UserDetailsService {
         newUser.setRoles(roles);
         String randomCode = RandomString.make(64);
         newUser.setVerificationCode(randomCode);
-        newUser.setAddress(new Address( "", null, null, null));
+        Country country = new Country("");
+        City city = new City("", country);
+        newUser.setAddress(new Address( "", city, null, null));
         userRepository.save(newUser);
+        loyaltyPointsService.saveLoyaltyPoints(userRepository.findByEmail(registrationDto.email));
         emailService.sendVerificationEmail(newUser, siteUrl);
         return UserDtoMapper.fromModeltoDTO(newUser);
     }
@@ -91,6 +98,8 @@ public class UserService implements UserDetailsService {
             userDto.surname = user.getSurname();
         }
         userDto.email = user.getEmail();
+        LoyaltyPointsDto loyaltyPointsDto = loyaltyPointsService.findByUserId(user.getID());
+        userDto.loyaltyPoints = loyaltyPointsDto;
         return userDto;
     }
 
@@ -206,12 +215,56 @@ public class UserService implements UserDetailsService {
 
     public UserDto registerManager(UserDto userDto) {
         if (!emailExists(userDto.email)){
-            User newUser = new User(passwordEncoder.encode(userDto.password), userDto.email, true);
+            User newUser = new User(passwordEncoder.encode(UUID.randomUUID().toString()), userDto.email, true);
+            newUser.setName(userDto.name);
+            newUser.setSurname(userDto.surname);
             List<Role> roles = new ArrayList<>();
             roles.add(roleService.findByName("ROLE_MANAGER"));
             newUser.setRoles(roles);
-            newUser.setAddress(new Address( "", null, null, null));
+            newUser.setAddress(new Address( "", new City("", new Country("")), null, null));
+            String token = UUID.randomUUID().toString();
+            newUser.setVerificationCode(token);
+            newUser.setVerified(false);
             userRepository.save(newUser);
+            emailService.sendSetPasswordEmail(userDto.email, token);
+            return userDto;
+        }
+        return userDto;
+    }
+
+    public void sendResetPasswordMail(@NotNull String email, String resetLink) throws MessagingException {
+        emailService.sendResetPasswordEmail(email, resetLink);
+    }
+
+    public String resetPassword(String token, String newPassword) {
+        if (token.isEmpty()) {
+            return "Nevažeći token";
+        }
+
+        User user = userRepository.findByVerificationCode(token);
+        user.setPassword(passwordEncoder.encode(newPassword));
+        user.setVerificationCode("");
+        userRepository.save(user);
+
+
+        return "Lozinka uspešno promenjena";
+
+    }
+
+    public UserDto registerDeliveryMan(UserDto userDto) {
+        if (!emailExists(userDto.email)){
+            User newUser = new User(passwordEncoder.encode(UUID.randomUUID().toString()), userDto.email, true);
+            List<Role> roles = new ArrayList<>();
+            roles.add(roleService.findByName("ROLE_KURIR"));
+            newUser.setName(userDto.name);
+            newUser.setSurname(userDto.surname);
+            newUser.setRoles(roles);
+            newUser.setAddress(new Address( "", new City("", new Country("")), null, null));
+            String token = UUID.randomUUID().toString();
+            newUser.setVerificationCode(token);
+            newUser.setVerified(false);
+            userRepository.save(newUser);
+            emailService.sendSetPasswordEmail(userDto.email, token);
             return userDto;
         }
         return userDto;

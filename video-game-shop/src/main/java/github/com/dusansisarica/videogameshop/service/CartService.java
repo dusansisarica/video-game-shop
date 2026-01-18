@@ -1,12 +1,10 @@
 package github.com.dusansisarica.videogameshop.service;
 
-import github.com.dusansisarica.videogameshop.dto.CartDto;
-import github.com.dusansisarica.videogameshop.dto.CartItemDto;
-import github.com.dusansisarica.videogameshop.dto.PriceDiscountDto;
-import github.com.dusansisarica.videogameshop.dto.VideoGameDto;
+import github.com.dusansisarica.videogameshop.dto.*;
 import github.com.dusansisarica.videogameshop.enums.CartItemStatus;
 import github.com.dusansisarica.videogameshop.mapper.CartDtoMapper;
 import github.com.dusansisarica.videogameshop.mapper.CartItemDtoMapper;
+import github.com.dusansisarica.videogameshop.mapper.PriceDtoMapper;
 import github.com.dusansisarica.videogameshop.mapper.VideoGameDtoMapper;
 import github.com.dusansisarica.videogameshop.model.*;
 import github.com.dusansisarica.videogameshop.repository.CartItemRepository;
@@ -19,6 +17,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.logging.Logger;
+import java.util.stream.Collectors;
 
 @Service
 public class CartService {
@@ -39,8 +39,15 @@ public class CartService {
     private CartItemRepository cartItemRepository;
     @Autowired
     private VideoGameService videoGameService;
+    @Autowired
+    private LoyaltyPointsService loyaltyPointsService;
+    @Autowired
+    private PriceDtoMapper priceDtoMapper;
 
     public CartDto addItem(CartItemDto cartItemDto, String email) {
+        if (cartItemDto.quantity <= 0){
+            throw new IllegalArgumentException("Količina mora biti veća od 0");
+        }
         Cart userCart = userService.findByEmail(email).getCart();
         if (userCart == null) {
             userCart = new Cart();
@@ -69,52 +76,66 @@ public class CartService {
         if (userCart != null) {
             List<VideoGameDto> games = new ArrayList<>();
             PriceDiscountDto priceDiscountDto = new PriceDiscountDto();
-            for (CartItem item : userCart.getCartItems()){
-                for (int i=0; i<item.getQuantity(); i++){
-                    games.add(videoGameDtoMapper.fromModeltoDTO(item.getGame()));
+            for (CartItem item : userCart.getCartItems()) {
+                for (int i = 0; i < item.getQuantity(); i++) {
+                    VideoGameDto dto = videoGameDtoMapper.fromModeltoDTO(item.getGame());
+                    Price price = priceService.getActivePrice(item.getGame().getID());
+                    PriceDto priceDto = priceDtoMapper.fromModeltoDto(price);
+                    dto.setPrice(priceDto);
+                    System.out.println("Mapped DTO: {}" + dto);
+                    games.add(dto);
                 }
             }
-            priceDiscountDto.setGames(games);
-            userCart.setTotalPrice(priceService.calculateTotalPrice(priceDiscountDto));
+            System.out.println("Games size before set: {}"+ games.size());
+            priceDiscountDto.setGames(new ArrayList<>(games));
+            // test(); //
+            System.out.println("Games size after set: {}" + priceDiscountDto.getGames().size());
+            System.out.println("Games content: {}" + priceDiscountDto.getGames());
+            //OVDE MOZDA VRACATI IZMENJENU LISTU GAMES SA POPUSTIMA KOJI SU PRIMENJENI I CENOM IZMENJENOM, ILI PRICEDISCOUNTDTO OBJ
+            PriceDiscountDto priceDiscountDto1 = priceService.calculateTotalPrice(priceDiscountDto);
+            userCart.setTotalPrice(priceDiscountDto1.getTotalPrice());
             CartDto cartDto = CartDtoMapper.fromModeltoDTO(cartRepository.findByUserEmail(email));
-            cartDto.setCartItems(createCartItemsFromGames(priceDiscountDto.games));
+            cartDto.setCartItems(createCartItemsFromGames(priceDiscountDto1.games));
+            int userId = userService.findByEmail(email).getID();
+            cartDto.setUserTier(loyaltyPointsService.findByUserId(userId).tier);
 
             return cartDto;
         }
         return new CartDto();
     }
 
-    public List<CartItemDto> createCartItemsFromGames(List<VideoGameDto> videoGames) {
-        // Koristimo HashMap da mapiramo VideoGameDto na broj pojavljivanja
-        Map<VideoGameDto, Integer> gameCountMap = new HashMap<>();
 
-        // Prolazimo kroz listu video igara i prebrojavamo pojavljivanja
+    public List<CartItemDto> createCartItemsFromGames(List<VideoGameDto> videoGames) {
+        Map<String, Integer> gameCountMap = new HashMap<>();
+
         for (VideoGameDto game : videoGames) {
-//            if (gameCountMap.get(game) != null){
-//                int count = gameCountMap.get(game);
-//                gameCountMap.put(game, count++);
-//            }
-//            else {
-//                gameCountMap.put(game, 1);
-//            }
-            gameCountMap.put(game, gameCountMap.getOrDefault(game, 0) + 1);
+            String key = game.ID + ":" + game.price.price;
+            gameCountMap.put(key, gameCountMap.getOrDefault(key, 0) + 1);
         }
 
-        // Kreiramo listu CartItemDto
         List<CartItemDto> cartItems = new ArrayList<>();
 
-        // Kreiramo CartItemDto za svaku igru iz mape
-        for (Map.Entry<VideoGameDto, Integer> entry : gameCountMap.entrySet()) {
-            VideoGameDto game = entry.getKey();
-            int quantity = entry.getValue();
-            CartItemDto cartItem = new CartItemDto(game, quantity);
-            cartItems.add(cartItem);
+        for (Map.Entry<String, Integer> entry : gameCountMap.entrySet()) {
+            String[] parts = entry.getKey().split(":");
+            Integer gameId = Integer.valueOf(parts[0]);
+            double price = Double.valueOf(parts[1]);
+
+//            VideoGameDto game = videoGameDtoMapper.fromModeltoDTO(videoGameService.findByIdModel(gameId));
+            VideoGameDto game = videoGames.stream()
+                    .filter(g -> g.ID.equals(gameId) && g.price.price == price)
+                    .findFirst()
+                    .orElse(null);
+            if (game != null) {
+                int quantity = entry.getValue();
+                CartItemDto cartItem = new CartItemDto(game, quantity);
+                cartItems.add(cartItem);
+            }
         }
 
         return cartItems;
     }
 
-
+ 
     public Cart getCart(String email) {
         return cartRepository.findByUserEmail(email);
     }

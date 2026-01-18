@@ -1,4 +1,4 @@
-<form nz-form [formGroup]="validateForm" (ngSubmit)="submitForm()">
+<!-- <form nz-form [formGroup]="validateForm" (ngSubmit)="submitForm()">
     <nz-form-item>
       <nz-form-label [nzSm]="6" [nzXs]="24" nzRequired nzFor="title">Email</nz-form-label>
       <nz-form-control [nzSm]="14" [nzXs]="24" nzErrorTip="Please input the game title!">
@@ -21,4 +21,37 @@
       </nz-form-control>
     </nz-form-item>
   </form>
-  
+   -->
+
+   <form nz-form [formGroup]="validateForm" (ngSubmit)="submitForm()">
+  <!-- Ime -->
+  <nz-form-item>
+    <nz-form-label [nzSm]="6" [nzXs]="24" nzRequired nzFor="name">Ime</nz-form-label>
+    <nz-form-control [nzSm]="14" [nzXs]="24" nzErrorTip="Molimo unesite ime!">
+      <input nz-input formControlName="name" id="name" placeholder="Unesite ime" />
+    </nz-form-control>
+  </nz-form-item>
+
+  <!-- Prezime -->
+  <nz-form-item>
+    <nz-form-label [nzSm]="6" [nzXs]="24" nzRequired nzFor="surname">Prezime</nz-form-label>
+    <nz-form-control [nzSm]="14" [nzXs]="24" nzErrorTip="Molimo unesite prezime!">
+      <input nz-input formControlName="surname" id="surname" placeholder="Unesite prezime" />
+    </nz-form-control>
+  </nz-form-item>
+
+  <!-- Email -->
+  <nz-form-item>
+    <nz-form-label [nzSm]="6" [nzXs]="24" nzRequired nzFor="email">Email</nz-form-label>
+    <nz-form-control [nzSm]="14" [nzXs]="24" nzErrorTip="Molimo unesite validan email!">
+      <input nz-input type="email" formControlName="email" id="email" placeholder="Unesite email" />
+    </nz-form-control>
+  </nz-form-item>
+
+  <!-- Dugme za slanje -->
+  <nz-form-item nz-row>
+    <nz-form-control [nzSpan]="14" [nzOffset]="6">
+      <button nz-button nzType="primary">Dodaj menadžera</button>
+    </nz-form-control>
+  </nz-form-item>
+</form>

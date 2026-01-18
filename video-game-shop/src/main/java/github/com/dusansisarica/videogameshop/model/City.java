@@ -6,10 +6,14 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import javax.persistence.*;
+import javax.validation.constraints.NotNull;
 import java.util.ArrayList;
 import java.util.List;
 
 @Entity
+@Table(
+        uniqueConstraints = @UniqueConstraint(columnNames = {"cityName", "country_id"})
+)
 @Getter
 @Setter
 @AllArgsConstructor
@@ -21,10 +25,12 @@ public class City {
     private Integer id;
 
     @Column
+    @NotNull
     private String cityName;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "country_id")
+    @NotNull
     private Country country;
 
     @OneToMany(mappedBy = "city", cascade = CascadeType.ALL)

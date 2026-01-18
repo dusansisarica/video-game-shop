@@ -43,4 +43,10 @@ public class CentralInventoryService {
             centralInventoryRepository.save(ci);
         }
     }
+
+    public List<CentralInventoryDto> findAllQuantity() {
+        return centralInventoryDtoMapper.fromModeltoDTOList(centralInventoryRepository.findAll());
+    }
+
+
 }

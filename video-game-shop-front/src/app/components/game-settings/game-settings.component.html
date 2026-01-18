@@ -7,6 +7,7 @@
             <span nz-icon nzType="search"></span>
         </ng-template>
         <a class="btn btn-success w-50" (click)="showModal()">Dodaj igru</a>
+        <a class="btn btn-success w-50" (click)="showGroupModal()">Kreiraj akciju</a>
 
     </div>
 </div>
@@ -32,9 +33,17 @@
 </nz-modal>
 
 <nz-modal [(nzVisible)]="isVisiblePrice" nzTitle="Izmeni cenu" (nzOnCancel)="handleCancelPrice()" (nzOnOk)="handleOk()"
+    nzClosable="false" [nzFooter]=null  [nzWidth]="modalWidth">
+    <ng-container *nzModalContent>
+        <app-game-price-update [gameId]="gameId" (updateModalWidth)="modalWidth = $event"></app-game-price-update>
+    </ng-container>
+
+</nz-modal>
+
+<nz-modal [(nzVisible)]="isVisibleGroupDiscount" nzTitle="Kreiraj grupni popust" (nzOnCancel)="handleCancelGroupDiscount()" (nzOnOk)="handleOkGroupDiscount()"
     nzClosable="false" [nzFooter]=null>
     <ng-container *nzModalContent>
-        <app-game-price-update [gameId]="gameId"></app-game-price-update>
+        <app-group-discount></app-group-discount>
     </ng-container>
 
 </nz-modal>

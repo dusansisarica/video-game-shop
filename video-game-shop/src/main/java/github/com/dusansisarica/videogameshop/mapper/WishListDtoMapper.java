@@ -28,10 +28,13 @@ public class WishListDtoMapper {
         return modelMapper.map(model, WishListDto.class);
     }
 
-    public static List<WishListDto> fromModeltoDTOList(List<WishList> modelList) {
+    public static List<WishListDto> fromModeltoDTOList(List<VideoGame> modelList, Integer id) {
         List<WishListDto> dto = new ArrayList<>();
-        for (WishList game : modelList) {
-            dto.add(fromModeltoDTO(game));
+        for (VideoGame game : modelList) {
+            WishListDto wishList = new WishListDto();
+            wishList.setProductId(game.getID());
+            wishList.setUserId(id);
+            dto.add(wishList);
         }
         return dto;
     }

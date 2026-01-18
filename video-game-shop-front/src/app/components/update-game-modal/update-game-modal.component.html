@@ -26,12 +26,19 @@
       </nz-form-control>
     </nz-form-item>
 
-    <nz-form-item>
-      <nz-form-label nzFor="priceRange">Period važenja cene</nz-form-label>
-      <nz-form-control>
-        <nz-range-picker formControlName="priceRange" id="priceRange" nzStyle="width: 100%"></nz-range-picker>
-      </nz-form-control>
-    </nz-form-item>
+
+    <!-- Samo od kad vazi cena? Bez endDate -->
+<nz-form-item>
+  <nz-form-label nzFor="priceRange">Početak važenja cene</nz-form-label>
+  <nz-form-control>
+    <nz-date-picker
+      formControlName="priceRange"
+      id="priceRange"
+      nzStyle="width: 100%"
+      [nzDisabledDate]="disabledDate">
+    </nz-date-picker>
+  </nz-form-control>
+</nz-form-item>
 
     <nz-form-item>
       <nz-form-label nzFor="release_date">Datum izlaska</nz-form-label>

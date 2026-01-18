@@ -1,25 +1,26 @@
 <div class="registration-container">
-    <mat-card class="registration-card">
-      <mat-card-header>
-        <mat-card-title>Registracija</mat-card-title>
-      </mat-card-header>
-      <mat-card-content>
-        <form [formGroup]="registrationForm" (ngSubmit)="onRegistrationSubmit()">
+  <mat-card class="registration-card">
+    <div *ngIf="verification==false" class="registration">
+    <div class="spaced-div">
+      <!-- <mat-card-header>
+        <mat-card-title class="header">Uloguj se</mat-card-title>
+      </mat-card-header> -->
+      <h2 class="header">Registruj se</h2>
+    </div> <mat-card-content>
+      <form [formGroup]="registrationForm" (ngSubmit)="onRegistrationSubmit()">
         <mat-label>Email</mat-label>
-          <mat-form-field class="form-field">
-            <input matInput formControlName="email">
-          </mat-form-field>
-          <mat-label>Lozinka</mat-label>
-          <mat-form-field class="form-field">
-            <input matInput type="password" formControlName="password">
-          </mat-form-field>
-          <mat-label>Potvrdite svoju lozinku</mat-label>
-          <mat-form-field class="form-field">
-            <input matInput type="password" formControlName="passwordConfirm">
-          </mat-form-field>
-          <button mat-raised-button color="primary" class="registration-button">Registruj se</button>
-        </form>
-      </mat-card-content>
-    </mat-card>
-  </div>
-  
+        <input class="form-field" matInput formControlName="email">
+        <mat-label>Lozinka</mat-label>
+        <input class="form-field" matInput type="password" formControlName="password">
+        <mat-label>Potvrdite svoju lozinku</mat-label>
+        <input class="form-field" matInput type="password" formControlName="passwordConfirm">
+        <button mat-raised-button color="primary" class="registration-button">Registruj se</button>
+      </form>
+    </mat-card-content>
+    </div>
+    <div *ngIf="verification==true" class="verification">
+        <p>Uspešna registracija!</p>
+        <p>Molim Vas da uđete na link koji smo Vam poslali putem mail-a kako biste završili registraciju</p>
+    </div>
+  </mat-card>
+</div>

@@ -1,17 +1,4 @@
-<!-- <nz-card [nzBordered]="false">
-    <ng-container *ngFor="let item of order.purchasedItems">
-      <div class="order-item">
-        <h3>{{ item.cartItem.game.title }}</h3>
-        <p>Quantity: {{ item.cartItem.quantity }} pieces</p>
-      </div>
-    </ng-container>
-    <div class="user-info">
-      <h2>{{ order.user.name }} {{ order.user.surname }}</h2>
-      <p>Email: {{ order.user.email }}</p>
-      <p>Address: {{ order.user.address.address }}, {{ order.user.address.city }}, {{ order.user.address.country }}</p>
-    </div>
-  </nz-card>
-   -->
+
 <div class="shipment-invoice">
     <div class="invoice">
         <div class="invoice-header">
@@ -41,20 +28,21 @@
                 </tr>
             </thead>
             <tbody>
-                <!-- Iterirajte kroz stavke i popunite ovu tabelu sa podacima -->
                 <tr *ngFor="let item of order.purchasedItems; let i = index">
                     <td>{{i+1}}</td>
                     <td>{{item.cartItem.game.title}}</td>
                     <td>{{item.cartItem.quantity}}</td>
-                    <td>{{item.cartItem.game.price.price}} rsd</td>
-                    <td>{{getTotalForItem(item.cartItem.quantity, item.cartItem.game.price.price)}} rsd</td>
+                    <td *ngIf="item.cartItem.game.id !== 38">{{item.cartItem.game.price.price}} rsd</td>
+                    <td *ngIf="item.cartItem.game.id == 38">3099.99 rsd</td>
+                    <td *ngIf="item.cartItem.game.id !== 38">{{getTotalForItem(item.cartItem.quantity, item.cartItem.game.price.price)}} rsd</td>
+                    <td *ngIf="item.cartItem.game.id == 38">3099.99 rsd</td>
                 </tr>
-                <!-- Dodajte dodatne redove prema vašim potrebama -->
             </tbody>
         </table>
         <div class="invoice-total">
+            <p>{{getTier()}}</p>
             <p>Ukupno: {{getTotalPrice()}}</p>
         </div>
     </div>
-    <button *ngIf="order.orderStatus!='SHIPPED'" class="send-shipment-button" (click)="ship()">Pošalji Pošiljku</button>
+    <button *ngIf="order.orderStatus=='PENDING' && order.canBeShipped" class="send-shipment-button" (click)="ship()">Pošalji Pošiljku</button>
 </div>

@@ -90,4 +90,11 @@ public class UserController {
     public ResponseEntity<UserDto> registerManager(@RequestBody UserDto userDto) {
         return new ResponseEntity<>(userService.registerManager(userDto), HttpStatus.OK);
     }
+
+    @PostMapping("/courier")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<UserDto> registerDeliveryMan(@RequestBody UserDto userDto) {
+        return new ResponseEntity<>(userService.registerDeliveryMan(userDto), HttpStatus.OK);
+    }
+
 }

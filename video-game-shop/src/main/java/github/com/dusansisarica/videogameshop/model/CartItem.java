@@ -3,6 +3,7 @@ package github.com.dusansisarica.videogameshop.model;
 import github.com.dusansisarica.videogameshop.enums.CartItemStatus;
 
 import javax.persistence.*;
+import javax.validation.constraints.NotNull;
 
 import lombok.Getter;
 import lombok.Setter;
@@ -17,13 +18,16 @@ public class CartItem {
 
     @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     @JoinColumn(name = "cart_id")
+    @NotNull
     private Cart cart;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "game_id")
+    @NotNull
     private VideoGame game;
 
     @Column
+    @NotNull
     private Integer quantity;
 
 //    @ManyToOne

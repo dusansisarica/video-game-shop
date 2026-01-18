@@ -14,6 +14,8 @@ export class UserCardsComponent implements OnInit {
   isVisible = false;
   admin = false;
   isVisibleManager = false;
+  isVisibleCourier = false;
+
   inputValue: string = "";
   isVisibleConfirmUnemploy = false;
   userToUnemploy: any;
@@ -106,6 +108,10 @@ export class UserCardsComponent implements OnInit {
     this.isVisibleManager = false;
   }
 
+  handleCancelCourier() {
+    this.isVisibleCourier = false;
+  }
+
   handleOk() {
     this.isVisible = false;
   }
@@ -122,6 +128,11 @@ export class UserCardsComponent implements OnInit {
   showModalManager() {
     this.isVisibleManager = true;
   }
+
+  showModalCourier() {
+    this.isVisibleCourier = true;
+  }
+
 
   deleteUser(id: any) {
     this.userService.deleteUser(id).subscribe(data => {

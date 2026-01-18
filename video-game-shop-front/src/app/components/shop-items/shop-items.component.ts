@@ -2,8 +2,11 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { CartService } from 'src/app/services/cart.service';
+import { DiscountService } from 'src/app/services/discount.service';
 import { FeaturedGamesService } from 'src/app/services/featured-games.service';
 import { WishListService } from 'src/app/services/wish-list.service';
+import { ActivatedRoute } from '@angular/router';
+
 
 @Component({
   selector: 'app-shop-items',
@@ -33,7 +36,9 @@ export class ShopItemsComponent implements OnInit {
     private wishListService: WishListService,
     private router: Router,
     private cartService: CartService,
-    private message: NzMessageService) { }
+    private message: NzMessageService,
+    private discountService: DiscountService,
+    private route: ActivatedRoute) { }
 
   ngOnInit(): void {
     // if (!window.location.hash) {
@@ -78,12 +83,25 @@ export class ShopItemsComponent implements OnInit {
   }
 
 
-  getGames(genres: String[], platforms: String[]) {
-    this.videoGameService.getAllWithParams(1, genres, platforms, this.inputValue, this.sortBy, this.sortDirection).subscribe(data => {
-      this.games = data.games;
-      this.totalNumber = data.totalSize;
-    })
-  }
+getGames(genres: String[], platforms: String[]) {
+  this.route.queryParams.subscribe(params => {
+    const discountId = params['discount'];
+
+    if (discountId) {
+      this.discountService.getGamesByDiscount(discountId).subscribe(games => {
+        this.games = games;
+      });
+    } else {
+      this.videoGameService
+        .getAllWithParams(1, genres, platforms, this.inputValue, this.sortBy, this.sortDirection)
+        .subscribe(data => {
+          this.games = data.games;
+          this.totalNumber = data.totalSize;
+        });
+    }
+  });
+}
+
 
   sortGames() {
     this.getGames(this.genresSelected, this.platformsSelected);
@@ -122,6 +140,7 @@ export class ShopItemsComponent implements OnInit {
     this.videoGameService.getAllWithParams(page, this.genresSelected, this.platformsSelected, this.inputValue, this.sortBy, this.sortDirection).subscribe(data => {
       this.games = data.games;
       this.totalNumber = data.totalSize;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     })
   }
 
@@ -203,5 +222,36 @@ export class ShopItemsComponent implements OnInit {
     console.log("Selektovano je " + this.genresSelected.includes(genre))
     return this.genresSelected.includes(genre);
   }
+
+  checkForPercentageDiscount(game: any): boolean {
+    if (game.discounts && game.discounts.length > 0) {
+      return game.discounts[0].actionType === 'PERCENTAGE_DISCOUNT';
+    }
+    return false;
+  }
+
+  checkFor2Plus1Action(game: any): boolean {
+    if (game.discounts && game.discounts.length > 0) {
+      return game.discounts[0].actionType === 'BUY_ONE_GET_ONE_FREE';
+    }
+    return false;
+  }
+
+  getActiveDiscount(game: any) {
+  const today = new Date();
+
+  const active = game.discounts?.filter((discount: any) => {
+    const start = new Date(discount.startDate);
+    const end = new Date(discount.endDate);
+    return start <= today && today <= end;
+  });
+
+  if (!active || active.length === 0) return null;
+
+  return active.reduce((max: any, current: any) =>
+    current.discountValue > max.discountValue ? current : max
+  );
+}
+
 
 }

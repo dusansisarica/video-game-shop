@@ -3,6 +3,7 @@ package github.com.dusansisarica.videogameshop.service;
 import github.com.dusansisarica.videogameshop.dto.*;
 import github.com.dusansisarica.videogameshop.enums.Genre;
 import github.com.dusansisarica.videogameshop.enums.Platform;
+import github.com.dusansisarica.videogameshop.mapper.ActionDtoMapper;
 import github.com.dusansisarica.videogameshop.mapper.VideoGameDtoMapper;
 import github.com.dusansisarica.videogameshop.model.*;
 import github.com.dusansisarica.videogameshop.repository.GameQuantityRepository;
@@ -12,6 +13,7 @@ import github.com.dusansisarica.videogameshop.repository.WishListRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -34,6 +36,8 @@ public class VideoGameService {
     private OrderRepository orderRepository;
     @Autowired
     private WishListRepository wishListRepository;
+    @Autowired
+    private ActionDtoMapper discountDtomapper;
 
 
     public VideoGamePagination findAll(PaginationDto paginationDto) {
@@ -71,30 +75,7 @@ public class VideoGameService {
                     return 0;
                 })
                 .collect(Collectors.toList());
-//        if (paginationDto.genres != null && paginationDto.platform == null && paginationDto.searchQuery.equals("")) {
-//            games = videoGameRepository.findByGenresIn(paginationDto.getGenres());
-//            System.out.println(games.size());
-//        } else if (paginationDto.genres == null && paginationDto.platform != null && paginationDto.searchQuery.equals("")) {
-//            games = videoGameRepository.findByPlatformsIn(paginationDto.platform);
-//        }
-//        else if (paginationDto.genres != null && paginationDto.platform != null && paginationDto.searchQuery.equals("")) {
-//            games = videoGameRepository.findByGenresInAndPlatformsIn(paginationDto.genres, paginationDto.platform);
-//        }
-//        else if (paginationDto.genres != null && paginationDto.platform == null && !paginationDto.searchQuery.equals("")) {
-//            games = videoGameRepository.findByGenresInAndTitleContainingIgnoreCase(paginationDto.getGenres(), paginationDto.searchQuery);
-//        }
-//        else if (paginationDto.genres == null && paginationDto.platform != null && !paginationDto.searchQuery.equals("")) {
-//            games = videoGameRepository.findByPlatformsInAndTitleContainingIgnoreCase(paginationDto.platform, paginationDto.searchQuery);
-//        }
-//        else if (paginationDto.genres != null && paginationDto.platform != null && !paginationDto.searchQuery.equals("")){
-//            games = videoGameRepository.findByGenresInAndPlatformsInAndTitleContainingIgnoreCase(paginationDto.getGenres(), paginationDto.platform, paginationDto.searchQuery);
-//        }
-//        else if (paginationDto.genres == null && paginationDto.platform == null && !paginationDto.searchQuery.equals("")){
-//            games = videoGameRepository.findByTitleContainingIgnoreCase(paginationDto.searchQuery);
-//        }
-//        else {
-//            games = videoGameRepository.findAllByDeletedFalse();
-//        }
+
 
         return getAllWithPagination(VideoGameDtoMapper.fromModeltoDTOList(allGames), paginationDto);
     }
@@ -107,8 +88,7 @@ public class VideoGameService {
         return new VideoGamePagination(games.subList(startIndex, endIndex), games.size());
     }
 
-    private VideoGameDto convertToDto(VideoGame game) {
-        // Logika za konverziju VideoGame u VideoGameDto
+    public VideoGameDto convertToDto(VideoGame game) {
         return videoGameDtoMapper.fromModeltoDTO(game);
     }
 
@@ -201,10 +181,11 @@ public class VideoGameService {
                 boughtGames.add(purchasedItem.getCartItem().getGame());
             }
         }
-
-        for (WishList wishList : wishListRepository.findAllByUserIdAndDeletedFalse(user.getID())){
-            likedGames.add(findByIdModel(wishList.getProductId()));
-        }
+        
+        likedGames = userService.findByEmail(email).getWishList();
+//        for (WishList wishList : wishListRepository.findAllByUserIdAndDeletedFalse(user.getID())){
+//            likedGames.add(findByIdModel(wishList.getProductId()));
+//        }
 
         for (Integer id : recentIds){
             recentGames.add(findByIdModel(id));
@@ -273,4 +254,39 @@ public class VideoGameService {
         return score;
     }
 
+    public List<DiscountDto> getActiveDiscountsByGameId(Integer gameId) {
+        return getActiveDiscounts(findByIdModel(gameId));
+    }
+
+    public List<DiscountDto> getActiveDiscounts(VideoGame game) {
+        List<Discount> discounts = videoGameRepository.findActiveDiscountsForGame(game.getID(), LocalDate.now());
+        List<DiscountDto> discountDtos = new ArrayList<>();
+        for (Discount discount : discounts) {
+            discountDtos.add(discountDtomapper.fromModeltoDtoDiscount(discount));
+        }
+        return discountDtos;
+    }
+
+    public List<Discount> getActiveDiscountsModel(VideoGame game) {
+        List<Discount> discounts = videoGameRepository.findActiveDiscountsForGame(game.getID(), LocalDate.now());
+        return discounts;
+    }
+
+    public List<DiscountDto> deleteDiscountForGame(Integer gameId, Integer discountId) {
+        VideoGame game = videoGameRepository.findById(gameId)
+                .orElseThrow(() -> new RuntimeException("Game not found"));
+
+        Discount discountToRemove = game.getDiscounts().stream()
+                .filter(d -> d.getId().equals(discountId))
+                .findFirst()
+                .orElseThrow(() -> new RuntimeException("Discount not found for this game"));
+
+        game.getDiscounts().remove(discountToRemove);
+        videoGameRepository.save(game);
+        return getActiveDiscounts(game);
+    }
+
+    public List<VideoGame> findByIdIn(Set<Integer> allGameIds) {
+        return videoGameRepository.findByIDIn(allGameIds);
+    }
 }

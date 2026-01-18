@@ -1,0 +1,10 @@
+<div class="chart-container" >
+  <h2 class="chart-title">Najprodavanije platforme</h2>
+  <canvas *ngIf="platformsData"
+          baseChart
+          [data]="platformsData"
+          [options]="options"
+          [type]="chartType"
+          >
+  </canvas>
+</div>

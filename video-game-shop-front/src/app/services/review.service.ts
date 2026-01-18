@@ -1,6 +1,6 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 import { environment } from 'src/environments/environment';
 
 @Injectable({
@@ -9,6 +9,10 @@ import { environment } from 'src/environments/environment';
 export class ReviewService {
 
   private baseUrl = environment.baseUrl;
+
+  private newCommentsCountSource = new BehaviorSubject<number>(0);
+  newCommentsCount$ = this.newCommentsCountSource.asObservable();
+  
   constructor(private http: HttpClient) { }
 
   public writeReview(body: any): Observable<any> {
@@ -40,6 +44,17 @@ export class ReviewService {
 
   public delete(id: any): Observable<any> {
     return this.http.delete(this.baseUrl + `api/review/${id}`);
+  }
+
+    updateNewOrdersCount(count: number) {
+    this.newCommentsCountSource.next(count);
+  }
+
+
+  refreshNewCommentsCount() {
+    this.getReviewsForApproval().subscribe((review) => {
+      this.updateNewOrdersCount(review.totalNumber);
+    });
   }
 
 }

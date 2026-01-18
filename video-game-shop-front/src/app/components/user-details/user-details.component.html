@@ -1,7 +1,7 @@
-<div class="profile-content">
+<!-- <div class="profile-content">
 <form nz-form [formGroup]="profileForm" (ngSubmit)="onSubmit()" class="user-details-form" nzLayout="horizontal">
-  <div class="name">
-  <nz-form-item>
+   <div class="name"> -->
+  <!-- <nz-form-item class="input">
     <div class="input">
     <nz-form-label [nzSpan]="6" nzFor="name">Ime</nz-form-label>
     <nz-form-control [nzSpan]="18">
@@ -18,8 +18,8 @@
       <input nz-input id="surname" formControlName="surname">
     </nz-form-control>
     </div>
-  </nz-form-item>
-  </div>
+  </nz-form-item> --> 
+  <!-- </div> -->
 
   <!-- <nz-form-item>
     <nz-form-label [nzSpan]="6" nzFor="address">Adresa</nz-form-label>
@@ -34,8 +34,8 @@
       <input nz-input id="city" formControlName="city">
     </nz-form-control>
   </nz-form-item> -->
-  <div class="address">
-  <nz-form-item>
+  <!-- <div class="address"> -->
+  <!-- <nz-form-item>
     <div class="input">
     <nz-form-label [nzSpan]="6" nzFor="city">Grad</nz-form-label>
     <nz-form-control [nzSpan]="18">
@@ -73,10 +73,66 @@
     </nz-form-control>
     </div>
   </nz-form-item>
-  </div>
+ </div> -->
 
-  <div class="button-container" style="text-align: center; margin-top: 20px;">
+  <!-- <div class="button-container" style="text-align: center; margin-top: 20px;">
     <a class="btn btn-success" (click)="onSubmit()">Sačuvaj promene</a>
   </div>
 </form>
+</div>
+<app-user-card [userTier]="userTier" [userPoints]="userPoints" [userEmail]="userEmail"></app-user-card> -->
+
+
+<div class="profile-container">
+  <div class="profile-form">
+    <form nz-form [formGroup]="profileForm" (ngSubmit)="onSubmit()" nzLayout="horizontal">
+      
+<nz-form-item>
+  <nz-form-label [nzSpan]="6" nzFor="name" style="font-weight: bold;">Ime</nz-form-label>
+  <nz-form-control [nzSpan]="18">
+    <input nz-input id="name" formControlName="name" />
+  </nz-form-control>
+</nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label [nzSpan]="6" nzFor="surname">Prezime</nz-form-label>
+        <nz-form-control [nzSpan]="18">
+          <input nz-input id="surname" formControlName="surname">
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label [nzSpan]="6" nzFor="city">Grad</nz-form-label>
+        <nz-form-control [nzSpan]="18">
+          <input nz-input id="city" formControlName="city" placeholder="Unesite grad">
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label [nzSpan]="6" nzFor="address">Ulica</nz-form-label>
+        <nz-form-control [nzSpan]="18">
+          <input nz-input id="address" formControlName="address" placeholder="Unesite ulicu">
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label [nzSpan]="6" nzFor="country">Država</nz-form-label>
+        <nz-form-control [nzSpan]="18">
+          <input nz-input id="country" formControlName="country">
+        </nz-form-control>
+      </nz-form-item>
+
+      <div class="button-container" style="text-align: center; margin-top: 20px;">
+        <button (click)="onSubmit()">Sačuvaj promene</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="profile-card">
+    <app-user-card
+      [userTier]="userTier"
+      [userPoints]="userPoints"
+      [userEmail]="userEmail">
+    </app-user-card>
+  </div>
 </div>

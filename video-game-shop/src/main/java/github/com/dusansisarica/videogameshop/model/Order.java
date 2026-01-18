@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonManagedReference;
 import github.com.dusansisarica.videogameshop.enums.OrderStatus;
 
 import javax.persistence.*;
+import javax.validation.constraints.NotNull;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -27,17 +28,34 @@ public class Order {
     private Integer id;
 
     @OneToMany(mappedBy = "order")
+    @NotNull
     private List<PurchasedItem> purchasedItems;
 
     @Column
     @JsonFormat(pattern = "dd/MM/yyyy")
+    @NotNull
     private Date orderDate;
 
     @Column
     @Enumerated(EnumType.STRING)
+    @NotNull
     private OrderStatus orderStatus;
 
     @ManyToOne
     @JoinColumn(name = "user_id")
+    @NotNull
     private User user;
+
+    @Column
+    @NotNull
+    private Double totalPrice = 0.0;
+
+    private String deliveryNote;
+
+//    private float calculateOrderPrice() {
+//        float totalPrice = 0;
+//        for (PurchasedItem item : purchasedItems) {
+//            totalPrice += item.getCartItem().getQuantity() * item.getCartItem().getGame().get;
+//        }
+//    }
 }

@@ -19,4 +19,17 @@ export class AuthService {
     return this.http.post(this.baseUrl + 'api/registration', body);
   }
 
+  public resetPasswordLink(email : string) {
+      return this.http.post(this.baseUrl + `api/auth/login/forgot-password`, null, { params: { email } });
+  }
+
+  public resetPassword(token: string, newPassword: string) {
+      return this.http.post(this.baseUrl + 'api/auth/login/reset-password', null, {
+        params: { token, newPassword }
+      });
+  }
+
+
+
+
 }

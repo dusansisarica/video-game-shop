@@ -24,7 +24,7 @@ export class CentralInventoryComponent implements OnInit {
   }
 
   getData(page: any) {
-    this.getData(page);
+    this.getItems(page);
   }
 
 }

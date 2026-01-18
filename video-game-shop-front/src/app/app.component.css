@@ -1,29 +1,29 @@
-.page-container {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh; 
-  }
-  
-  /* Content area with a minimum height of the viewport */
-  .content {
-    /* flex: 1;
-    min-height: calc(100vh - 60px); Subtract the footer height
-    overflow-y: auto; Enable vertical scrolling when content overflows */
-  }
+html, body {
+  height: 100%;
+  margin: 0;
+}
 
-  nz-header {
-    padding: 10;
-  }
-  app-header {
-    width: 100%;
-    box-sizing: border-box;
-  }
-  nz-footer {
-    background: #001529;
-    color: #fff;
-  }
+nz-layout.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
 
-  .ant-layout-header {
-    display: flex;
-    align-items: center;
+nz-header {
+  flex: 0 0 auto;
+}
+
+nz-content {
+  flex: 1 0 auto; /* content raste koliko treba */
+  /* padding: 24px; */
+  display: flex;
+  flex-direction: column;
+}
+
+nz-footer {
+  flex-shrink: 0; /* ne skuplja se */
+  background: #001529;
+  color: #fff;
+  text-align: center;
+  padding: 12px;
 }

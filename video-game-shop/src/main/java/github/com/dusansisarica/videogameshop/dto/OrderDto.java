@@ -22,6 +22,9 @@ public class OrderDto {
     public OrderStatus orderStatus;
     public UserDetailDto user;
     public boolean canBeShipped;
+    public Double totalPrice;
+    public String deliveryNote;
+
 
     public OrderDto(Integer id, List<PurchasedItemDto> purchasedItems, Date orderDate, OrderStatus orderStatus, UserDetailDto user) {
         this.id = id;

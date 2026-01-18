@@ -15,37 +15,38 @@ export class CentralUserOrdersComponent implements OnInit {
   order!: any;
   modalWidth = 800;
   isOkLoading = false;
+  filterStatus : string = "pending";
   constructor(private orderService: OrderService, private centralInventoryService: CentralInventoryService) { }
 
   ngOnInit(): void {
     this.getOrders();
-    this.getItems();
+    // this.getItems();
   }
 
   getOrders() {
-    this.orderService.getAll().subscribe(data => {
-      this.orders = data;
+    this.orderService.getAll(this.filterStatus).subscribe(data => {
+      this.orders = data.content;
     })
   }
 
   getItems() {
-    this.centralInventoryService.getItems(1).subscribe(data => {
-      this.items = data.centralInventory;
+    this.centralInventoryService.getAll().subscribe(data => {
+      this.items = data;
     })
     this.getOrders();
     this.isVisible = false;
   }
 
 
-  findItem(id: any) {
-    let item = this.items.find(item => item.videoGame.ID === id);
-    console.log(this.items)
-    console.log(id)
-    if (item == null) {
-      return 0;
-    }
-    return item.quantity;
-  }
+  // findItem(id: any) {
+  //   let item = this.items.find(item => item.videoGame.ID === id);
+  //   console.log(this.items)
+  //   console.log(id)
+  //   if (item == null) {
+  //     return 0;
+  //   }
+  //   return item.quantity;
+  // }
 
   showModal(order: any) {
     this.order = order;
@@ -70,4 +71,7 @@ export class CentralUserOrdersComponent implements OnInit {
   }
 
 
+  filterOrders() {
+    console.log(this.filterStatus);
+  }
 }

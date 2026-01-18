@@ -23,6 +23,7 @@ export class GameDetailsComponent implements OnInit {
   showReviews = false;
   showAvailableShops = false;
   shops!: any;
+  likedGames: number[] = [];
 
   constructor(
     private route: ActivatedRoute,
@@ -44,6 +45,7 @@ export class GameDetailsComponent implements OnInit {
       this.fetchGameDetails();
       this.getShopsForGame();
       this.addToRecentGames(this.gameId);
+      this.getWishList();
     }
   });
 
@@ -93,10 +95,37 @@ export class GameDetailsComponent implements OnInit {
     this.isVisible = true
   }
 
+  getWishList() {
+    this.wishListService.getAllProducts().subscribe(data => {
+      this.likedGames = data.map((item: any) => item.product.ID);
+    });
+  }
+
+  checkWishList() {
+    if (this.likedGames.includes(Number(this.gameId))) {
+      return true;
+    }
+    return false;
+  }
+
+
   wishList() {
+    if (this.likedGames.includes(Number(this.gameId))) {
+      this.message.create('warning', `Već ste dodali ovu igru u listu želja!`);
+      return;
+    }
+
     this.wishListService.addToWishList(this.game.ID).subscribe(
     );
     this.message.create('success', `Uspešno dodato!`)
+    this.checkWishList();
+  }
+
+  removeWishList() {
+    this.wishListService.removeProduct(this.gameId).subscribe(() => {
+      this.message.create('success', `Uspešno uklonjeno!`)
+      this.checkWishList();
+    });
   }
 
   handleCancel() {
@@ -143,4 +172,21 @@ export class GameDetailsComponent implements OnInit {
     this.showReviews = false
 
   }
+
+    getActiveDiscount(game: any) {
+  const today = new Date();
+
+  const active = game.discounts?.filter((discount: any) => {
+    const start = new Date(discount.startDate);
+    const end = new Date(discount.endDate);
+    return start <= today && today <= end;
+  });
+
+  if (!active || active.length === 0) return null;
+
+  return active.reduce((max: any, current: any) =>
+    current.discountValue > max.discountValue ? current : max
+  );
+}
+
 }

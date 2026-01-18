@@ -1,0 +1,48 @@
+<!-- <p>user-card works!</p>
+<div class="user-card">
+    <div class="user-info">
+
+    </div>
+    <div class="qrcode">
+        
+    </div>
+</div> -->
+<div class="loyalty-card">
+  <div class="card-header">
+    <h2>{{ userTier }} Member</h2>
+    <p>{{ userEmail }}</p>
+  </div>
+
+  <div class="card-body">
+    <div class="points">
+      <span class="points-number">{{ userPoints }}</span>
+      <span class="points-label">Bodova</span>
+    </div>
+    <!-- <div class="qrcode">
+      <qrcode [value]="userEmail" [size]="'100'" [level]="'M'"></qrcode>
+    </div> -->
+  </div>
+
+  <!-- <div class="progress-container">
+    <div class="progress-bar" [style.width.%]="progressPercentage"></div>
+  </div>
+    <p>{{ userPoints }} / {{ nextTierPoints }} bodova</p> -->
+<div class="progress-wrapper">
+  <div class="tier-label">{{ userTier | titlecase }} Tier</div>
+
+  <div class="progress-container">
+    <div class="progress-bar"
+         [style.width.%]="progressPercentage"
+         [style.background]="progressColor">
+    </div>
+  </div>
+
+  <div class="points-info">
+    {{ userPoints }} / {{ nextTierPoints }} bodova
+  </div>
+</div>
+
+  <!-- <div class="card-footer">
+    <p>Skeniraj QR kod za kupovinu u prodavnici</p>
+  </div> -->
+</div>

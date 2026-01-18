@@ -37,12 +37,10 @@
         {{game.game.title}}
       </td>
       <td>{{game.quantity}}</td>
-      <!-- <td> <a class="btn btn-success" (click)="updateGame(game.id)">Ažuriraj igru</a> </td>
-        <td> <a class="btn btn-success"  (click)="deleteGame(game.id)">Obriši igru</a> </td> -->
     </tr>
   </tbody>
 </nz-table>
-<app-pagination [totalNumber]="totalNumber" (dataEvent)="fetchGames($event)"></app-pagination>
+<app-pagination [totalNumber]="totalNumber" [pageSize]="8" (dataEvent)="fetchGames($event)"></app-pagination>
 
 
 

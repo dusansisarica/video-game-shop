@@ -3,6 +3,7 @@ package github.com.dusansisarica.videogameshop.model;
 import com.fasterxml.jackson.annotation.*;
 
 import javax.persistence.*;
+import javax.validation.constraints.NotNull;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -21,6 +22,7 @@ public class GameQuantity {
     @Column
     private int gameID;
     @Column
+    @NotNull
     private Integer quantity;
 
     @Column
@@ -28,10 +30,12 @@ public class GameQuantity {
 
     @ManyToOne(fetch = FetchType.EAGER, targetEntity = Shop.class)
     @JoinColumn(name = "shop_id", nullable = false)
+    @NotNull
     private Shop shop;
 
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "video_game_id")
+    @NotNull
     private VideoGame videoGame;
 
     public GameQuantity() {

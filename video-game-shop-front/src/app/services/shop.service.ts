@@ -75,10 +75,15 @@ export class ShopService {
     return this.http.put(this.baseUrl + `api/shop/orders/ship/${id}`, {});
   }
 
-  public getGames(id: any, page: any): Observable<any> {
+  public getGames(id: any, page: any, size? : any): Observable<any> {
     let queryParams = new HttpParams();
     queryParams = queryParams.append("page", page);
-    queryParams = queryParams.append("size", 10);
+    if (size != null) {
+      queryParams = queryParams.append("size", size);
+    }
+    else {
+      queryParams = queryParams.append("size", 10);
+    }
     return this.http.get(this.baseUrl + `api/shop/games/${id}`, { params: queryParams });
 
   }

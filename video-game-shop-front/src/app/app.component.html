@@ -1,4 +1,4 @@
-<nz-layout class="layout">
+<!-- <nz-layout class="layout">
 <nz-header>
 <app-header></app-header>
 </nz-header>
@@ -6,11 +6,42 @@
 <div class="page-container">
     <div class="content">
         <router-outlet></router-outlet>
-        <!-- <app-about-us></app-about-us> -->
     </div>
 </div>
 </nz-content>
 <nz-footer>
     <app-footer class="footer"></app-footer>
 </nz-footer>
+</nz-layout> -->
+
+<!-- <nz-layout class="layout">
+  <nz-header>
+    <app-header></app-header>
+  </nz-header>
+
+  <nz-content>
+    <div class="page-container">
+      <router-outlet></router-outlet>
+    </div>
+  </nz-content>
+
+  <nz-footer>
+    <app-footer></app-footer>
+  </nz-footer>
+</nz-layout> -->
+
+<nz-layout class="layout">
+  <nz-header>
+    <app-header></app-header>
+  </nz-header>
+
+  <nz-content class="content-wrapper">
+    <div class="page-container">
+      <router-outlet></router-outlet>
+    </div>
+  </nz-content>
+
+  <nz-footer>
+    <app-footer></app-footer>
+  </nz-footer>
 </nz-layout>

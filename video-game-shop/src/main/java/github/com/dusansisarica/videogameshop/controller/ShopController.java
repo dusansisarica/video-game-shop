@@ -47,6 +47,7 @@ public class ShopController {
         return new ResponseEntity<>(shopService.findById(id), HttpStatus.OK);
     }
 
+    //SVI
     @GetMapping("/game/{id}")
 //    @PreAuthorize("hasRole('USER')")
 //    @PreAuthorize("permitAll()")
@@ -78,6 +79,7 @@ public class ShopController {
         return new ResponseEntity<>(shopService.deleteShop(id, paginationDto), HttpStatus.OK);
     }
 
+    //OVDE SAMO STAFF
     @PreAuthorize("hasRole('ADMIN') || hasRole('STAFF')")
     @GetMapping("items")
     public ResponseEntity<GameQuantityPagination> getItemsForShop(HttpServletRequest request, @RequestParam(defaultValue = "1") int page,
@@ -97,6 +99,7 @@ public class ShopController {
         return new ResponseEntity<>(shopService.getOrdersForShop(email), HttpStatus.OK);
     }
 
+    //STAFF
     @PreAuthorize("hasRole('ADMIN') || hasRole('STAFF')")
     @PutMapping("orders/accept/{id}")
     public ResponseEntity<List<ItemsForInventoryDto>> acceptOrder(@PathVariable("id") Integer id, HttpServletRequest request) {
@@ -105,6 +108,7 @@ public class ShopController {
         return new ResponseEntity<>(shopService.acceptOrder(email, id), HttpStatus.OK);
     }
 
+    //STAFF
     @PreAuthorize("hasRole('ADMIN') || hasRole('STAFF')")
     @PutMapping("orders/decline/{id}")
     public ResponseEntity<List<ItemsForInventoryDto>> declineOrder(@PathVariable("id") Integer id, HttpServletRequest request) {
@@ -113,6 +117,7 @@ public class ShopController {
         return new ResponseEntity<>(shopService.declineOrder(email, id), HttpStatus.OK);
     }
 
+    //STAFF
     @PreAuthorize("hasRole('ADMIN') || hasRole('STAFF')")
     @PutMapping("orders/ship/{id}")
     public ResponseEntity<List<ItemsForInventoryDto>> shipOrder(@PathVariable("id") Integer id, HttpServletRequest request) {

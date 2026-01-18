@@ -9,4 +9,5 @@ import java.util.List;
 public interface PriceRepository extends JpaRepository<Price, Integer> {
     List<Price> findByGameIDAndStartDateBeforeAndEndDateAfter(Integer videoGameId, LocalDate startDate, LocalDate endDate);
 
+    List<Price> findByGameID(Integer videoGameId);
 }

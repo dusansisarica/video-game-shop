@@ -26,6 +26,7 @@ public class ReviewController {
     }
 
 
+    //TO-DO OVO SAMO USER
     @PreAuthorize("hasRole('USER') || hasRole('ADMIN')")
     @PostMapping(consumes = "application/json")
     public ResponseEntity<ReviewDto> add(@RequestBody ReviewDto dto, HttpServletRequest request) {
@@ -33,12 +34,14 @@ public class ReviewController {
         return new ResponseEntity<>(reviewService.add(email, dto), HttpStatus.CREATED);
     }
 
+    //SVI
 //    @PreAuthorize("hasRole('USER') || hasRole('ADMIN')")
     @GetMapping("/game/{id}")
     public ResponseEntity<List<ReviewDto>> getAllForGameApproved(@PathVariable("id") Integer id, HttpServletRequest request) {
         return new ResponseEntity<>(reviewService.getAllForGameApproved(id), HttpStatus.OK);
     }
 
+    //USER
     @PreAuthorize("hasRole('USER') || hasRole('ADMIN')")
     @GetMapping("/user")
     public ResponseEntity<ReviewPagination> getAllForUser(HttpServletRequest request, @RequestParam(defaultValue = "1") int page,
@@ -47,6 +50,7 @@ public class ReviewController {
         String email = tokenUtils.getEmailFromToken(tokenUtils.getToken(request));
         return new ResponseEntity<>(reviewService.getAllUsersReviews(email, paginationDto), HttpStatus.OK);
     }
+
 
     @PreAuthorize("hasRole('MANAGER')")
     @PutMapping("/approve/{id}")

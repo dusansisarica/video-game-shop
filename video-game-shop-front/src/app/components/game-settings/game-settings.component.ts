@@ -14,6 +14,7 @@ export class GameSettingsComponent implements OnInit {
   gameId?: any;
   totalNumber: any;
   inputValue: string = "";
+  isVisibleGroupDiscount = false;
 
   constructor(private videoGameService: FeaturedGamesService) { }
 
@@ -22,7 +23,7 @@ export class GameSettingsComponent implements OnInit {
   }
 
   getAllGames() {
-    this.videoGameService.getAllGamesGenres(1, [], []).subscribe(data => {
+    this.videoGameService.getAllGamesGenres(1, [], [], 8).subscribe(data => {
       this.games = data.games;
       this.totalNumber = data.totalSize;
     })
@@ -82,5 +83,16 @@ export class GameSettingsComponent implements OnInit {
     this.isVisiblePrice = true;
   }
 
+  showGroupModal() {
+    this.isVisibleGroupDiscount = true;
+  }
+
+  handleCancelGroupDiscount() {
+    this.isVisibleGroupDiscount = false;
+  }
+
+  handleOkGroupDiscount() {
+
+  }
 
 }

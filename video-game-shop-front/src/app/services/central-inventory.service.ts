@@ -18,4 +18,10 @@ export class CentralInventoryService {
 
     return this.http.get(this.baseUrl + `api/central-inventory`, { params: queryParams });
   }
+
+
+  public getAll(): Observable<any> {
+    return this.http.get(this.baseUrl + `api/central-inventory/all`);
+  }
+
 }

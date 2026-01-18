@@ -60,23 +60,6 @@
 
         <div class="col-lg-9">
             <div class="row">
-
-                <div class="col-md-6">
-                    <app-pagination [totalNumber]="totalNumber" (dataEvent)="getData($event)"></app-pagination>
-
-                    <!-- <ul class="list-inline shop-top-menu pb-3 pt-1">
-                        <li class="list-inline-item">
-                            <a class="h3 text-dark text-decoration-none mr-3" href="#">All</a>
-                        </li>
-                        <li class="list-inline-item">
-                            <a class="h3 text-dark text-decoration-none mr-3" href="#">Men's</a>
-                        </li>
-                        <li class="list-inline-item">
-                            <a class="h3 text-dark text-decoration-none" href="#">Women's</a>
-                        </li>
-                    </ul> -->
-                </div>
-
                 <div class="col-md-6 pb-4">
                     <div class="d-flex">
                         <input type="text" [(ngModel)]="inputValue" (input)="getSearch()" class="form-control">
@@ -101,10 +84,10 @@
                                 </ul>
 
                             </div>
-                            <div *ngIf="game.price.action.actionType == 'PERCENTAGE_DISCOUNT'" class="discount-badge">
-                                {{ game.price.action.discountValue }}% OFF
+                            <div *ngIf="checkForPercentageDiscount(game)" class="discount-badge">
+                                {{ game.discounts[0].discountValue }}% OFF
                             </div>
-                            <div *ngIf="game.price.action.actionType == 'BUY_ONE_GET_ONE_FREE'" class="discount-badge">
+                            <div *ngIf="checkFor2Plus1Action(game)" class="discount-badge">
                                 Buy 2 Get 1 Free
                             </div>
 
@@ -127,21 +110,28 @@
                             <ul class="list-unstyled d-flex justify-content-center mb-1">
                                 <li>
                                     <nz-rate [ngModel]="game.rating" nzDisabled></nz-rate> `
-                                    <!-- <i class="text-warning fa fa-star"></i>
-                                    <i class="text-warning fa fa-star"></i>
-                                    <i class="text-warning fa fa-star"></i>
-                                    <i class="text-muted fa fa-star"></i>
-                                    <i class="text-muted fa fa-star"></i> -->
                                 </li>
                             </ul>
-                            <p class="text-center mb-0">{{game.price.price}} rsd</p>
-                        </div>
+                    <div class="game-price text-center mb-0">
+                        <span *ngIf="getActiveDiscount(game) as activeDiscount" [hidden]="activeDiscount.discountValue <= 0" class="old-price">
+                            {{ game.noDiscountPrice.price | number }} RSD
+                        </span>
+
+                        <span class="new-price">
+                            {{ game.price.price | number }} RSD
+                        </span>
+                    </div>
+
                     </div>
                 </div>
+            </div>
 
 
             </div>
             <nz-table [nzFrontPagination]="false"></nz-table>
+            <div class="col-md-6">
+                    <app-pagination [totalNumber]="totalNumber" (dataEvent)="getData($event)"></app-pagination>
+                </div>
             <!-- <nz-pagination [nzPageIndex]="1" [nzTotal]="50" [nzPageSize]="10" (nzPageIndexChange)="getData($event)"></nz-pagination> -->
         </div>
 

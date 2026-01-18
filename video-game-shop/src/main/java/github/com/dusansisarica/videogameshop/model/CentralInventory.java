@@ -1,6 +1,7 @@
 package github.com.dusansisarica.videogameshop.model;
 
 import javax.persistence.*;
+import javax.validation.constraints.NotNull;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -19,8 +20,10 @@ public class CentralInventory {
 
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "game_id")
+    @NotNull
     private VideoGame game;
 
     @Column
+    @NotNull
     private Integer quantity;
 }

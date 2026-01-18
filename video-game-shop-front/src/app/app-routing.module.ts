@@ -23,11 +23,15 @@ import { CentralInventoryComponent } from './components/central-inventory/centra
 import { ShopItemsComponent } from './components/shop-items/shop-items.component';
 import { ShopStorageManagerComponent } from './components/shop-storage-manager/shop-storage-manager.component';
 import { HeatmapComponent } from './components/heatmap/heatmap.component';
+import { AdminDashboardComponent } from './components/admin-dashboard/admin-dashboard.component';
+import { PasswordResetComponent } from './components/password-reset/password-reset.component';
+import { DeliveryComponent } from './components/delivery/delivery.component';
 
 const routes: Routes = [
   { path: '', component: HomeComponent },
   { path: 'login', component: LoginComponent },
   { path: 'register', component: RegistrationComponent },
+  { path: 'reset-password', component: PasswordResetComponent },
   { path: 'home', component: HomeComponent },
   { path: 'shop', component: ShopItemsComponent },
   {
@@ -46,6 +50,8 @@ const routes: Routes = [
       { path: 'central-user-orders', component: CentralUserOrdersComponent },
       { path: 'central-inventory', component: CentralInventoryComponent },
       { path: 'shop-inventory', component: ShopStorageManagerComponent },
+      { path: 'admin-dashboard', component: AdminDashboardComponent},
+      { path: 'kurir', component: DeliveryComponent},
     ]
   },
   { path: 'games/:id', component: GameDetailsComponent },

@@ -1,6 +1,7 @@
 package github.com.dusansisarica.videogameshop.model;
 
 import javax.persistence.*;
+import javax.validation.constraints.NotNull;
 
 import lombok.Getter;
 import lombok.Setter;
@@ -16,12 +17,14 @@ public class Cart {
     private Integer ID;
 
     @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id")
+    @JoinColumn(name = "user_id", unique = true)
+    @NotNull
     private User user;
 
     @OneToMany(mappedBy = "cart", cascade = CascadeType.ALL)
     private List<CartItem> cartItems;
-    private float totalPrice;
+    @NotNull
+    private float totalPrice = 0;
 
     public Cart(Integer ID, User user, List<CartItem> cartItems) {
         this.ID = ID;

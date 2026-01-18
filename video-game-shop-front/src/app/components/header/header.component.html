@@ -24,7 +24,7 @@
     <button *ngIf="!isLoggedIn()" (click)="login()" mat-stroked-button>Uloguj se</button>
     <button *ngIf="!isLoggedIn()" (click)="register()" mat-stroked-button>Registruj se</button>
     <button *ngIf="isUser()" (click)="myProfile()" mat-stroked-button>Moj Profil</button>
-    <button *ngIf="isUser()" (click)="shop()" mat-stroked-button>Prodavnica</button>
+    <button *ngIf="isUser() || !isLoggedIn()" (click)="shop()" mat-stroked-button>Prodavnica</button>
     <button *ngIf="isUser()" (click)="myCart()" mat-stroked-button>Korpa</button>
     <button *ngIf="isLoggedIn()" (click)="logout()" mat-stroked-button>Odjavi se</button>
   </div>

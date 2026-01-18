@@ -20,13 +20,8 @@ export class OrderDetailsModalComponent implements OnInit {
   }
 
   getTotalPrice() {
-    let total = 0;
 
-    for (const item of this.order.purchasedItems) {
-      total += item.cartItem.quantity * item.cartItem.game.price.price;
-    }
-
-    return total.toFixed(2);
+    return this.order.totalPrice.toFixed(2);
   }
 
   getTotalForItem(quantity: any, price: any) {
@@ -36,10 +31,25 @@ export class OrderDetailsModalComponent implements OnInit {
   ship() {
     this.loadingStart.emit()
     this.orderService.ship(this.order).subscribe({
+          next: () => {
+      // Kada ship uspe, osveži broj novih porudžbina
+      this.orderService.refreshNewOrdersCount();
+    },
+
       complete: () => this.dataEvent.emit()
     }
     );
 
+  }
+
+  getTier() {
+    if (this.order.user.loyaltyPoints.tier == "SILVER"){
+      return "Ostvareni popust 5%"
+    }
+        if (this.order.user.loyaltyPoints.tier == "GOLD"){
+      return "Ostvareni popust 10%"
+    }
+    return ""
   }
 
 }

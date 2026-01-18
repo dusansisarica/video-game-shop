@@ -1,74 +1,123 @@
-<div class="orders-container">
+<div class="orders-container container mt-5">
   <mat-card>
-    <mat-card-header>
+    <mat-card-header >
       <mat-card-title *ngIf="orders.length > 0">
         <h2>Vaše porudžbine</h2>
+        <br>
       </mat-card-title>
     </mat-card-header>
     <mat-card-content>
       <ng-container *ngIf="orders.length > 0; else noOrders">
-        <nz-table #basicTable [nzData]="orders">
-          <thead>
-            <tr>
-              <th>Datum</th>
-              <th>Igre</th>
-              <th>Količina</th>
-              <th>Cena</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let order of orders">
-              <td>{{order.orderDate}}</td>
-              <ng-container>
-                <td>
-                  <ng-container *ngFor="let item of order.purchasedItems; let lastItem = last">
-                    <div class="order-item">
-                      {{item.cartItem.game.title}}
-                      <button *ngIf="order.orderStatus=='SHIPPED'" mat-raised-button color="primary"
-                        (click)="showModal(item.cartItem.game.ID)">Napišite komentar</button>
-                      <nz-divider *ngIf="!lastItem"></nz-divider>
-                    </div>
+<nz-table #basicTable [nzData]="orders" nzBordered>
+  <thead>
+    <tr>
+      <th>Datum</th>
+      <th>Ukupna cena</th>
+      <th>Status</th>
+      <th></th>
+    </tr>
+  </thead>
 
-                    <nz-modal [(nzVisible)]="isVisible" nzTitle="Write a review" (nzOnCancel)="handleCancel()"
-                      (nzOnOk)="handleOk()">
-                      <ng-container *nzModalContent>
-                        <h3>Ostavi komentar za: <h3 style="font-weight: bold">{{ getGameName() }}:</h3>
-                        </h3>
+  <tbody>
+    <ng-container *ngFor="let order of orders">
+      <tr (click)="toggleOrderDetails(order.id)" style="cursor: pointer;">
+        <td>{{ order.orderDate }}</td>
+        <td>{{ order.totalPrice | number:'1.2-2' }} RSD</td>
+        <td>
+          <nz-tag [nzColor]="order.orderStatus === 'SHIPPED' ? 'green' : 'blue'">
+            {{ order.orderStatus }}
+          </nz-tag>
+        </td>
+        <td class="expand-icon">
+          <i nz-icon [nzType]="expandedOrderId === order.id ? 'up' : 'down'"></i>
+        </td>
+      </tr>
 
-                        <br>
-                        <input nz-input placeholder="Review" [(ngModel)]="review" [disabled]="false" />
-                        <br>
-                        <br>
-                        <nz-rate [(ngModel)]="rate"></nz-rate>
-                      </ng-container>
+      <tr *ngIf="expandedOrderId === order.id" class="expanded-row">
+        <td colspan="4">
+          <div class="expanded-content">
+            <h4>Kupljene igre</h4>
+            <nz-divider></nz-divider>
 
-                    </nz-modal>
-                  </ng-container>
+            <div
+              *ngFor="let item of order.purchasedItems"
+              class="expanded-item animate-slide"
+            >
+              <div class="game-info">
+                <img
+                  [src]="'./assets/games/' + item.cartItem.game.image"
+                  alt="{{ item.cartItem.game.title }}"
+                  class="game-image"
+                />
+                <div class="game-text">
+                  <p class="game-title">{{ item.cartItem.game.title }}</p>
+                  <p class="game-quantity">
+                    Količina: {{ item.cartItem.quantity }}
+                  </p>
+                </div>
+              </div>
 
-                </td>
-                <td>
-                  <div *ngFor="let item of order.purchasedItems; let lastItem = last">
-                    {{item.cartItem.quantity}}
-                    <nz-divider *ngIf="!lastItem"></nz-divider>
-                  </div>
-                </td>
-                <td>
-                  <div *ngFor="let item of order.purchasedItems; let lastItem = last">
-                    {{getOrderPrice(item)}} rsd
-                    <nz-divider *ngIf="!lastItem"></nz-divider>
-                  </div>
-                </td>
-                <td>{{order.orderStatus}}</td>
+              <div class="price-info">
+                <p class="game-price" *ngIf="item.cartItem.game.id !== 38">{{ getOrderPrice(item) }} RSD</p>
+                <p class="game-price" *ngIf="item.cartItem.game.id == 38">3099.99 RSD</p>
 
-              </ng-container>
-            </tr>
+                <button class="comment-btn" *ngIf="order.orderStatus=='DELIVERED'" mat-raised-button color="primary"
+                   (click)="showModal(item.cartItem.game.ID)">Napišite komentar</button>
+              </div>
+            </div>
+          </div>
+        </td>
+      </tr>
+    </ng-container>
+  </tbody>
+</nz-table>
 
-          </tbody>
-        </nz-table>
       </ng-container>
+
+   <nz-modal
+  [(nzVisible)]="isVisible"
+  (nzOnCancel)="handleCancel()"
+  (nzOnOk)="handleOk()"
+  nzOkText="Pošalji"
+  nzCancelText="Otkaži"
+  [nzWidth]="400"
+>
+  <ng-container *nzModalContent>
+    <div class="review-modal-minimal" style="display: flex; flex-direction: column; gap: 16px; font-family: Arial, sans-serif;">
+
+      <p style="margin: 0 0 8px 0; font-weight: bold; text-align: center;">{{ getGameName() }}</p>
+
+      <div style="display: flex; flex-direction: column;">
+        <label style="margin-bottom: 4px; font-weight: 500;">Komentar</label>
+        <textarea
+          nz-input
+          rows="3"
+          placeholder="Napišite komentar..."
+          [(ngModel)]="review"
+          style="resize: none; padding: 8px; border: 1px solid #d9d9d9; border-radius: 4px;"
+        ></textarea>
+      </div>
+
+      <div style="display: flex; flex-direction: column;">
+        <label style="margin-bottom: 4px; font-weight: 500;">Ocena</label>
+        <nz-rate [(ngModel)]="rate"></nz-rate>
+      </div>
+
+    </div>
+  </ng-container>
+</nz-modal>
+
+
       <ng-template #noOrders>
-        <p class="no-orders-text">Još uvek nemate porudžbina.</p>
+        <div class="row justify-content-center">
+          <div class="col-md-6 text-center empty">
+            <div class="">
+            <p class="no-orders-text">Još uvek nemate porudžbina.</p>
+            </div>
+            <a routerLink="/shop" class="button">Pregledajte igre</a>
+          </div>
+        </div>
+
       </ng-template>
     </mat-card-content>
   </mat-card>

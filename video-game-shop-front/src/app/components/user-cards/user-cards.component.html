@@ -1,5 +1,5 @@
 <div *ngIf="isAdmin()" class="top mb-3">
-    <div class="d-flex align-items-center">
+    <div class="d-flex align-items-center gore">
         <nz-input-group [nzSuffix]="suffixIconSearch" class="flex-grow-1 me-2">
             <input type="text" nz-input placeholder="Unesite tekst za pretragu" [(ngModel)]="inputValue"
                 (input)="getSearch()">
@@ -11,6 +11,11 @@
             (click)="showModalManager()" style="white-space: nowrap;">
             Dodaj menadžera
         </button>
+        <button type="submit" class="btn btn-success flex-grow-1" name="submit" value="addtocard"
+            (click)="showModalCourier()" style="white-space: nowrap;">
+            Dodaj dostavljača
+        </button>
+
     </div>
 </div>
 
@@ -66,9 +71,17 @@
 <nz-modal [(nzVisible)]="isVisibleManager" nzTitle="Dodaj menadžera" (nzOnCancel)="handleCancelManager()"
     nzClosable="false" [nzFooter]=null>
     <ng-container *nzModalContent>
-        <app-add-manager></app-add-manager>
+        <app-add-manager [userType]="'manager'"></app-add-manager>
     </ng-container>
 </nz-modal>
+
+<nz-modal [(nzVisible)]="isVisibleCourier" nzTitle="Dodaj kurira" (nzOnCancel)="handleCancelCourier()"
+    nzClosable="false" [nzFooter]=null>
+    <ng-container *nzModalContent>
+        <app-add-manager [userType]="'courier'"></app-add-manager>
+    </ng-container>
+</nz-modal>
+
 
 <nz-modal [(nzVisible)]="isVisibleConfirmUnemploy" nzTitle="Potvrda otpuštanja" [nzOkText]="'Da, siguran sam'"
     [nzCancelText]="'Otkaži'" (nzOnCancel)="handleCancelConfirmUnemploy()" (nzOnOk)="handleOkConfirmUnemploy()">

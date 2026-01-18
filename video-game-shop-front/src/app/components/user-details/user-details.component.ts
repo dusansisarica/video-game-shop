@@ -23,7 +23,9 @@ export class UserDetailsComponent implements OnInit {
   selectedStreet: string = '';
   lat: string = '';
   lon: string = '';
-
+  userTier: any;
+  userPoints: any;
+  userEmail: any;
 
   constructor(private userService: UserService, private fb: FormBuilder, private mapboxService: MapboxService) {
     this.getLoggedInUser();
@@ -46,7 +48,10 @@ export class UserDetailsComponent implements OnInit {
   getLoggedInUser() {
     this.userService.getLoggedInUser().subscribe(data => {
       this.user = data;
-      console.log(this.user.name);
+      console.log(this.user);
+      this.userTier = this.user.loyaltyPoints.tier;
+      this.userPoints = this.user.loyaltyPoints.points;
+      this.userEmail = this.user.email;
 
       this.profileForm.patchValue({
         name: this.user.name,
@@ -79,6 +84,7 @@ export class UserDetailsComponent implements OnInit {
       },
       jwt: ""
     }
+    console.log(body);
     this.userService.changeUserDetails(body).subscribe();
     //  this.getLoggedInUser();
   }

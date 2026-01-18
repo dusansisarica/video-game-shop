@@ -1,4 +1,6 @@
-<div class="korpa-kontejner" style="margin-top: 50px; margin-bottom: 50px;">
+<div class="checkout-container">
+
+<div class="korpa-kontejner" *ngIf="!showSuccessMessage" style="margin-top: 50px; margin-bottom: 50px;">
   <div *ngIf="cart.cartItems && cart.cartItems.length > 0; else praznaKorpa">
     <h2 class="naslov-korpe">Vaša korpa</h2>
     <div class="lista-proizvoda">
@@ -8,13 +10,33 @@
         <div class="detalji-proizvoda">
           <h3 class="naziv-proizvoda">{{ cartItem.game.title }}</h3>
           <p class="kolicina">Količina: {{cartItem.quantity}}</p>
+         <ng-container>
+  <!-- slucaj 1: popust u procentima -->
           <p class="cena"
-            *ngIf="cartItem.game.price.price == 0 || cartItem.game.price.action != null && cartItem.game.price.action.actionType == 'PERCENTAGE_DISCOUNT'; else regularCena">
-            <span class="popust-cena">Cena sa popustom: {{ cartItem.game.price.price }} rsd</span>
+              *ngIf="cartItem.game.discounts[0]?.actionType === 'PERCENTAGE_DISCOUNT'; else checkBuyOne">
+            <span class="popust-cena">
+
+              Cena sa popustom: {{ cartItem.game.price.price }} rsd
+            </span>
           </p>
+
+          <!-- slucaj 2: akcija 2+1 -->
+          <ng-template #checkBuyOne>
+
+            <p class="cena"
+                *ngIf="cartItem.game.discounts[0]?.actionType == 'BUY_ONE_GET_ONE_FREE' && cartItem.game.price.price == 0; else regularCena">
+              <span class="popust-cena">
+                Akcija 2+1 | {{ cartItem.game.price.price }} rsd
+                </span>
+            </p>
+          </ng-template>
+
+          <!-- slucaj 3: regularna cena -->
           <ng-template #regularCena>
             <p class="cena">{{ cartItem.game.price.price }} rsd</p>
           </ng-template>
+          </ng-container>
+
         </div>
         <button class="dugme-ukloni" (click)="removeItem(cartItem.game.ID)">
           <i class="fas fa-times"></i>
@@ -22,8 +44,21 @@
       </div>
     </div>
     <div class="ukupno">
-      <p class="ukupna-cena">Ukupno: <strong>{{ getTotalPrice() }} rsd</strong></p>
-      <button class="dugme-kupi" (click)="buy()">Kupi</button>
+      <div class="silver-tier" *ngIf="getUserTier() == 'SILVER'">
+        <p>Kao srebrni član imate 5% popusta</p>
+        <p class="ukupna-cena">Cena sa popustom: <strong>{{ getTotalPrice() }} rsd</strong></p>
+      </div>
+      <div class="gold-tier" *ngIf="getUserTier() == 'GOLD'">
+        <p>Kao zlatni član imate 10% popusta</p>
+        <p class="ukupna-cena">Cena sa popustom: <strong>{{ getTotalPrice() }} rsd</strong></p>
+      </div>
+      <div class="gold-tier" *ngIf="getUserTier() == 'BRONZE'">
+        <p class="ukupna-cena">Ukupno: <strong>{{ getTotalPrice() }} rsd</strong></p>
+      </div>
+
+      <button class="dugme-kupi" *ngIf="checkUserData()" (click)="openConfirmModal()">Završi kupovinu</button>
+      <button class="dugme-kupi" *ngIf="!checkUserData()" (click)="toggleForm()">Sledeći korak</button>
+
     </div>
   </div>
 
@@ -34,6 +69,42 @@
       <button class="dugme-nastavi-kupovinu" routerLink="/shop">Nastavi kupovinu</button>
     </div>
   </ng-template>
+</div>
+
+<div *ngIf="showConfirmModal" class="custom-backdrop">
+  <div class="custom-modal">
+    <h2>Potvrda kupovine</h2>
+    <p>Da li ste sigurni da želite da obavite kupovinu?</p>
+  <div class="modal-actions">
+    <button class="btn-confirm" (click)="buy()">Da, kupujem</button>
+    <button class="btn-cancel" (click)="closeModal()">Odustani</button>
+  </div>
+</div>
+</div>
+
+
+<div class="success-message korpa-kontejner" *ngIf="showSuccessMessage">
+  Uspešno ste obavili kupovinu!
+</div>
+
+
+  <!-- <div class="forma-korisnik" > -->
+    <form (ngSubmit)="saveUserData()" #userForm="ngForm"   class="user-forma forma-korisnik"
+   [@fadeSlide]="showForm ? 'visible' : 'hidden'">
+       <h2>Unesite Vaše podatke</h2>
+      <input type="text" placeholder="Ime" name="name" [(ngModel)]="user.name" required>
+      <input type="text" placeholder="Prezime" name="surname" [(ngModel)]="user.surname" required>
+      <input type="text" placeholder="Grad" name="city" [(ngModel)]="user.address.city.name" required>
+      <input type="text" placeholder="Ulica" name="address" [(ngModel)]="user.address.address" required>
+      <input type="text" placeholder="Država" name="country" [(ngModel)]="user.address.city.countryDto.name" required>
+      <div class="btn-sacuvaj">
+      <button type="submit" class="dugme-sacuvaj">Sačuvaj</button>
+      </div>
+    </form>
+  <!-- </div> -->
+
+
+
 </div>
 
 <style>

@@ -6,7 +6,9 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import javax.persistence.*;
+import javax.validation.constraints.NotNull;
 import java.time.LocalDate;
+import java.util.List;
 
 @Entity
 @Getter
@@ -17,28 +19,23 @@ public class Discount {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
+    @NotNull
     private String name;
-//    private String description;
+    @NotNull
     @Enumerated(EnumType.STRING)
     private ActionType actionType;
-//    @Transient
-//    private DiscountFactory discountFactory;
-//
-//    @Autowired
-//    public Discount(DiscountFactory discountFactory) {
-//        this.discountFactory = discountFactory;
-//    }
-//    @ManyToMany(mappedBy = "discounts")
-//    private Set<VideoGame> games = new HashSet<>();
-//    @OneToMany(mappedBy = "activeDiscount", cascade = CascadeType.ALL)
-//    private List<VideoGame> videoGames = new ArrayList<>();
-
 
     @Column(nullable = false)
     private double discountValue;
 
+    @NotNull
     private LocalDate startDate;
+    @NotNull
     private LocalDate endDate;
+    @ManyToMany(mappedBy = "discounts")
+    private List<VideoGame> games;
+    private String imageUrl;
+
 
     public Discount(Integer id, String name, ActionType actionType, double discountValue, LocalDate startDate, LocalDate endDate) {
         this.id = id;
@@ -58,24 +55,5 @@ public class Discount {
                 (currentDateTime.isEqual(endDate) || currentDateTime.isBefore(endDate));
     }
 
-
-
-
-//    public DiscountStrategy getDiscountStrategy() {
-//        return discountFactory.getDiscountStrategy(this.actionType);
-//    }
-
-//    public DiscountStrategy getDiscountStrategy() {
-//        switch (this.actionType) {
-////            case PERCENTAGE_DISCOUNT:
-////                return new PercentageDiscount(this.discountValue);
-//            case BUY_ONE_GET_ONE_FREE:
-////                return new BuyOneGetOneFree();
-////            case QUANTITY_DISCOUNT:
-////                return new QuantityDiscount();
-//            default:
-//                throw new IllegalArgumentException("Unknown discount type");
-//        }
-//    }
 
 }

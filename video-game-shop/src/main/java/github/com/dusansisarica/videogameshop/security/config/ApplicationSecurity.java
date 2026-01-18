@@ -80,15 +80,21 @@ public class ApplicationSecurity {
 
         // sve neautentifikovane zahteve obradi uniformno i posalji 401 gresku
         http.exceptionHandling().authenticationEntryPoint(restAuthenticationEntryPoint);
-        http.anonymous().and().authorizeRequests().antMatchers("/api/registration").permitAll()
-                .antMatchers("/api/auth/login").permitAll()
-                .antMatchers("/api/games/featured").permitAll()
+        http.anonymous().and().authorizeRequests().antMatchers("/api/registration").permitAll() //TREBA
+                .antMatchers("/api/auth/login").permitAll()//TREBA
+                .antMatchers("/api/games/featured").permitAll() //TREBA
                 .antMatchers("/api/games").permitAll()
                 .antMatchers("/api/games/genres").permitAll()
                 .antMatchers("/api/games/platforms").permitAll()
                 .antMatchers("/api/games/{id}").permitAll()
                 .antMatchers("/api/review/game/{id}").permitAll()
                 .antMatchers("/api/shop/game/{id}").permitAll()
+                .antMatchers(HttpMethod.GET,"/api/discount").permitAll() //TREBA
+                .antMatchers(HttpMethod.GET, "/api/discount/**").permitAll()
+                .antMatchers(HttpMethod.GET, "/api/report/pdf").permitAll()
+                .antMatchers(HttpMethod.POST, "/api/auth/login/forgot-password").permitAll()
+                .antMatchers(HttpMethod.POST, "/api/auth/login/reset-password").permitAll()
+
 
 
 
@@ -129,6 +135,12 @@ public class ApplicationSecurity {
                 .antMatchers(HttpMethod.POST, "/api/registration")
                 .antMatchers(HttpMethod.GET, "/api/games")
                 .antMatchers(HttpMethod.GET,"/api/registration/verify")
+                .antMatchers(HttpMethod.GET,"/api/discount")
+                .antMatchers(HttpMethod.GET, "/api/report/pdf")
+                .antMatchers(HttpMethod.POST, "/api/auth/login/forgot-password")
+                .antMatchers(HttpMethod.POST, "/api/auth/login/reset-password")
+
+
 //                .antMatchers(HttpMethod.GET ,"/api/games/featured")
 //                .antMatchers(HttpMethod.GET,"/api/games/genres")
 

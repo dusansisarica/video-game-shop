@@ -42,7 +42,7 @@ public class WishListController {
 
     @PreAuthorize("hasRole('USER')")
     @DeleteMapping("/{id}")
-    public ResponseEntity<List<WishListDto>> deleteById(@PathVariable("id") Integer id) {
-        return new ResponseEntity<>(wishListService.deleteById(id), HttpStatus.OK);
+    public ResponseEntity<List<WishListDto>> deleteById(@PathVariable("id") Integer id, HttpServletRequest request) {
+        return new ResponseEntity<>(wishListService.deleteById(id, jwtTokenUtil.getEmailFromToken(jwtTokenUtil.getToken(request))), HttpStatus.OK);
     }
 }

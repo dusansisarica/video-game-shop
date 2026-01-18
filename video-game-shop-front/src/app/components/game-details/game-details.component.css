@@ -1,4 +1,4 @@
-.game-details {
+/* .game-details {
     padding: 20px;
     background-color: #f5f5f5;
     border: 1px solid #ddd;
@@ -36,3 +36,142 @@
 }
 
 
+.old-price {
+  text-decoration: line-through;
+  color: #bbb; 
+  margin-right: 0.5rem;
+  font-weight: 500;
+}
+
+.new-price {
+  color: #198754; 
+  font-weight: 700;
+} */
+
+.game-details-wrapper {
+  background: linear-gradient(180deg, #f9fafb 0%, #f0f2f5 100%);
+  min-height: 100vh;
+}
+
+.game-image {
+  border-radius: 12px;
+  transition: transform 0.3s ease;
+  object-fit: cover;
+  height: 100%;
+}
+
+.game-image:hover {
+  transform: scale(1.03);
+}
+
+.card, .bg-white {
+  border: none;
+}
+
+h1.h3 {
+  font-weight: 700;
+  color: #212529;
+}
+
+.game-price {
+  font-size: 1.3rem;
+  margin: 10px 0 20px;
+}
+
+.old-price {
+  text-decoration: line-through;
+  color: #aaa;
+  margin-right: 0.6rem;
+  font-weight: 500;
+}
+
+.new-price {
+  color: #198754;
+  font-weight: 800;
+  font-size: 1.4rem;
+}
+
+.btn-success {
+  border-radius: 30px;
+  padding: 10px 22px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.btn-success:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(25, 135, 84, 0.3);
+}
+
+.btn-outline-success {
+  border-radius: 30px;
+  padding: 10px 22px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.btn-outline-success:hover {
+  background-color: #198754;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(25, 135, 84, 0.3);
+}
+
+.btn-outline-secondary {
+  border-radius: 50px;
+  font-size: 0.9rem;
+  padding: 6px 14px;
+  transition: 0.3s ease;
+}
+
+.btn-outline-secondary:hover {
+  background-color: #e9ecef;
+}
+
+.shadow-sm {
+  border-radius: 12px;
+}
+
+h6.text-uppercase {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #6c757d !important;
+}
+
+ul.list-unstyled li {
+  margin-bottom: 4px;
+}
+
+.discount-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #e63946;
+  color: #fff;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  z-index: 10;
+  transform: rotate(-4deg);
+}
+
+@media (max-width: 768px) {
+  .game-details-wrapper {
+    padding-top: 2rem;
+  }
+
+  .game-image {
+    border-radius: 8px;
+    height: 300px;
+  }
+
+  .game-price {
+    font-size: 1.1rem;
+  }
+
+  h1.h3 {
+    font-size: 1.5rem;
+  }
+}

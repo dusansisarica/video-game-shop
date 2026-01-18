@@ -28,4 +28,20 @@ export class RecommendedGamesComponent {
     this.router.navigate([`games/${gameId}`]);
   }
 
+getActiveDiscount(game: any) {
+  const today = new Date();
+
+  const active = game.discounts?.filter((discount: any) => {
+    const start = new Date(discount.startDate);
+    const end = new Date(discount.endDate);
+    return start <= today && today <= end;
+  });
+
+  if (!active || active.length === 0) return null;
+
+  return active.reduce((max: any, current: any) =>
+    current.discountValue > max.discountValue ? current : max
+  );
+}
+
 }

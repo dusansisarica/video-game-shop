@@ -26,4 +26,5 @@ export class PriceService {
     return this.http.post(this.baseUrl + `api/price/${gameId}`, body);
   }
 
+
 }

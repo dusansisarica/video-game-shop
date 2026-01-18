@@ -7,5 +7,7 @@ import lombok.Setter;
 @Setter
 public class UserDto {
     public String email;
+    public String name;
+    public String surname;
     public String password;
 }

@@ -1,92 +1,43 @@
-
-main {
-  display: flex;
-  gap: 20px;
+/* HERO CAROUSEL — modern, compact */
+.hero-carousel {
+  width: 100%;
+  margin-bottom: 25px;
 }
 
-.sidebar {
-  flex: 1; /* Let the sidebar grow to fill available space */
-  display: flex;
-  flex-direction: column; /* Stack content vertically */
-  background-color: darkblue;
+.hero-img {
+  width: 100%;
+  height: 32vh;            /* kompaktno */
+  object-fit: cover;   
+  /* border-radius: 14px; */
+  display: block;
 }
 
-  
-  .content {
-     width: 75%;
-    flex: 4; 
-  }
-  
-  .games {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    width: 100%;
-  }
-  
-  .game-card {
-    background-color: #fff;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    padding: 10px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    width: calc(25% - 30px);
-  }  
-  
-  
-  .game-card img {
-    width: 100%;
-    height: auto;
-  }
-  
-  .game-card h3 {
-    margin-top: 10px;
-  }
-  
-  .game-card p {
-    color: #666;
-  }
-  
-  .game-card button {
-    background-color: #333;
-    color: #fff;
-    border: none;
-    padding: 5px 10px;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: background-color 0.3s;
-  }
-  
-  .game-card button:hover {
-    background-color: #555;
-  }
-
-
-  .fixed-height-image {
-    height: 300px; /* Adjust the height as needed */
-}
-card-img,card-img-top{
-  border-top-left-radius: var(--bs-card-inner-border-radius);
-  border-top-right-radius: var(--bs-card-inner-border-radius);
-  height: 400px;
+.hero-fallback {
+  height: 32vh;
+  padding: 20px;
+  background: #111;
+  border-radius: 14px;
+  color: white;
 }
 
-.game-title {
-  transition: transform 0.3s;
+.hero-game-img {
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
 }
 
-.game-title h1:hover {
-  /* transform: scale(1.1); */
-  text-decoration: underline;
-  text-underline-offset: 2px;
-  text-decoration-thickness: 2px;
+.hero-text {
+  padding-left: 30px;
 }
 
-.image-transition img {
-  transition: transform 0.3s;
+/* Strelice bolje stoje uz kompaktan baner */
+.carousel-control-prev,
+.carousel-control-next {
+  width: 60px;
+  filter: invert(1);
 }
 
-.image-transition img:hover {
-  transform: scale(1.05);
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  background-size: 40px;
 }
-

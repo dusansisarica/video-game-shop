@@ -11,6 +11,7 @@ import { AuthService } from 'src/app/services/auth.service';
 export class RegistrationComponent implements OnInit {
 
   registrationForm: FormGroup;
+  verification: boolean = false;
 
   constructor(private fb: FormBuilder, private authService : AuthService, private router : Router) { 
     this.registrationForm = this.fb.group({
@@ -40,7 +41,9 @@ export class RegistrationComponent implements OnInit {
         passwordSecond : passwordSecond
       }
       this.authService.register(body).subscribe(data => {
-        this.router.navigate(['login']);});
+        // this.router.navigate(['login']);}
+        this.verification = true;}
+      );
     }
   }
 

@@ -38,19 +38,6 @@ public class VideoGameController {
                                                        @RequestParam(required = false, defaultValue = "asc") String sortBy,
                                                        @RequestParam(required = false, defaultValue = "asc") String sortDirection)
     {
-//        Set<Genre> genreSet;
-//        Set<Platform> platformList;
-//        if (genres.size() != 0) {
-//            genreSet = genres.stream().map(Genre::valueOf).collect(Collectors.toSet());
-//        } else {
-//            genreSet = null;
-//        }
-//        if (platforms.size() != 0 ){
-//            platformList = platforms.stream().map(Platform::valueOf).collect(Collectors.toSet());
-//        }
-//        else{
-//            platformList = null;
-//        }
         List<Platform> platformEnums = platforms != null ? platforms.stream()
                 .map(Platform::valueOf)
                 .collect(Collectors.toList()) : null;
@@ -76,6 +63,7 @@ public class VideoGameController {
         return new ResponseEntity<>(videoGameService.save(videoGameDto), HttpStatus.CREATED);
     }
 
+    //USER
     @PostMapping("/recommended")
     public List<VideoGameDto> getRecommendations(@RequestBody List<Integer> recentIds, HttpServletRequest request) {
         String email = tokenUtils.getEmailFromToken(tokenUtils.getToken(request));
@@ -118,6 +106,19 @@ public class VideoGameController {
     public ResponseEntity<List<String>> getPlatforms() {
         return new ResponseEntity<>(videoGameService.getPlatformNames(), HttpStatus.OK);
     }
+
+    @GetMapping("/{id}/active-discounts")
+    @PreAuthorize("permitAll()")
+    public ResponseEntity<List<DiscountDto>> getActiveDiscounts(@PathVariable("id") Integer id) {
+        return new ResponseEntity<>(videoGameService.getActiveDiscountsByGameId(id), HttpStatus.OK);
+    }
+
+    @DeleteMapping("/{gameId}/{discountId}")
+    public ResponseEntity<List<DiscountDto>> deleteActiveDiscountForGame(@PathVariable("gameId") Integer gameId,
+                                                                         @PathVariable("discountId") Integer discountId) {
+        return new ResponseEntity<>(videoGameService.deleteDiscountForGame(gameId, discountId), HttpStatus.OK);
+    }
+
 
 
 }
